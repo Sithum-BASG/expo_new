@@ -23,6 +23,28 @@ export interface Partner {
  */
 export const ISSUE_22_PARTNERS: Partner[] = [
   {
+    id: 'issue22-mega-mass',
+    name: 'Mega Mass Computers',
+    tier: 'Gold Partner',
+    category: 'Official Gold Partner',
+    image: '/resources/partners/mega-mass-computers.jpg',
+    accentColor: '#fbbf24',
+    bgMode: 'light',
+    description:
+      'Official Gold partner collaborating with Exposition Issue 22 to drive technological leadership, academic brilliance, and student innovation.',
+  },
+  {
+    id: 'issue22-directfn',
+    name: 'DirectFN',
+    tier: 'Gold Partner',
+    category: 'Official FinTech Partner',
+    image: '/resources/partners/directfn.png',
+    accentColor: '#fbbf24',
+    bgMode: 'light',
+    description:
+      'Official Gold partner collaborating with Exposition Issue 22 to advance financial technology innovation, digital trading systems, and undergraduate engineering brilliance.',
+  },
+  {
     id: 'issue22-methuli',
     name: 'Methuli Printers',
     tier: 'Printing Partner',
@@ -54,17 +76,6 @@ export const ISSUE_22_PARTNERS: Partner[] = [
     bgMode: 'light',
     description:
       'Official studio partner collaborating with Exposition Issue 22 for creative multimedia production and broadcasting.',
-  },
-  {
-    id: 'issue22-fos-media',
-    name: 'FOS Media',
-    tier: 'Media Partner',
-    category: 'Official Photography & Media Partner',
-    image: '/resources/partners/FOS-media.jpg',
-    accentColor: '#8a2be2',
-    bgMode: 'light',
-    description:
-      'Official photography and media coverage partner documenting key moments and broadcast coverage for Exposition Issue 22.',
   },
 ];
 
