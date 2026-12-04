@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { scrollToSection } from '../lib/sectionNavigation';
 import {
   Home,
   Info,
@@ -112,31 +113,19 @@ export default function Navbar() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', scheduleMeasure, { passive: true });
+    window.addEventListener('expo:layout-change', scheduleMeasure);
 
     return () => {
       if (measureRaf !== null) window.cancelAnimationFrame(measureRaf);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', scheduleMeasure);
+      window.removeEventListener('expo:layout-change', scheduleMeasure);
     };
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    const id = href.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) {
-      if ((window as any).__lenis) {
-        (window as any).__lenis.scrollTo(el, { offset: 0, duration: 1.2 });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    } else if (href === '#hero') {
-      if ((window as any).__lenis) {
-        (window as any).__lenis.scrollTo(0, { duration: 1.2 });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
+    scrollToSection(href, 1.2);
   };
 
   return (

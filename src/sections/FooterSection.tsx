@@ -12,6 +12,7 @@ import {
 import { cn } from '@/lib/utils';
 
 import { SocialTooltip, SocialItem } from '@/components/ui/social-media';
+import { scrollToSection } from '@/lib/sectionNavigation';
 
 // Register ScrollTrigger safely in browser environment
 if (typeof window !== 'undefined') {
@@ -193,21 +194,32 @@ export default function FooterSection({
       setIsFooterActive(true);
       return;
     }
-    const anchorEl = document.getElementById('faq') || footerRef.current;
-    if (!anchorEl) {
-      setIsFooterActive(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const active =
-          entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 300;
-        setIsFooterActive(active);
-      },
-      { rootMargin: '300px 0px' }
-    );
-    observer.observe(anchorEl);
-    return () => observer.disconnect();
+
+    let observer: IntersectionObserver | null = null;
+    const attach = () => {
+      if (observer) observer.disconnect();
+      const anchorEl = document.getElementById('faq') || footerRef.current;
+      if (!anchorEl) {
+        setIsFooterActive(true);
+        return;
+      }
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          const active =
+            entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 300;
+          setIsFooterActive(active);
+        },
+        { rootMargin: '300px 0px' }
+      );
+      observer.observe(anchorEl);
+    };
+
+    attach();
+    window.addEventListener('expo:layout-change', attach);
+    return () => {
+      if (observer) observer.disconnect();
+      window.removeEventListener('expo:layout-change', attach);
+    };
   }, []);
 
   useEffect(() => {
@@ -286,6 +298,10 @@ export default function FooterSection({
           <MagneticButton
             as="a"
             href="#partners"
+            onClick={(e: React.MouseEvent<HTMLElement>) => {
+              e.preventDefault();
+              scrollToSection('#partners', 1.2);
+            }}
             className="btn-metallic-gold-shine group gap-3.5 sm:gap-4 rounded-full px-8 sm:px-12 py-4 sm:py-4.5 text-sm sm:text-base md:text-lg font-bold tracking-wide transition-all shadow-[0_0_28px_rgba(184,137,79,0.38)] hover:shadow-[0_0_40px_rgba(184,137,79,0.6)] shrink-0"
           >
             <span>Explore Partnership Opportunities</span>
@@ -395,10 +411,12 @@ export default function FooterSection({
               key={link.name}
               href={link.href}
               onClick={(e) => {
+                e.preventDefault();
                 if (link.isRoute) {
-                  e.preventDefault();
                   window.history.pushState({}, '', link.href);
                   window.dispatchEvent(new Event('popstate'));
+                } else {
+                  scrollToSection(link.href, 1.2);
                 }
               }}
               className="hover:text-[#E8C896] transition-colors whitespace-nowrap px-1"
@@ -417,33 +435,33 @@ export default function FooterSection({
           className="grid md:hidden grid-cols-2 gap-y-3 gap-x-6 border-y border-neutral-800/90 py-4 text-xs font-mono tracking-widest text-[#9A9A9A]"
         >
           <div className="space-y-2.5">
-            <a href="#about" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('#about'); }} className="block hover:text-[#E8C896] transition-colors">
               ABOUT
             </a>
-            <a href="#process-card-process-2" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#process-card-process-2" onClick={(e) => { e.preventDefault(); scrollToSection('#process-card-process-2'); }} className="block hover:text-[#E8C896] transition-colors">
               EVENTS
             </a>
-            <a href="#interviews" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#interviews" onClick={(e) => { e.preventDefault(); scrollToSection('#interviews'); }} className="block hover:text-[#E8C896] transition-colors">
               INTERVIEWS
             </a>
-            <a href="#partners" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#partners" onClick={(e) => { e.preventDefault(); scrollToSection('#partners'); }} className="block hover:text-[#E8C896] transition-colors">
               PARTNERS
             </a>
-            <a href="#faq" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#faq" onClick={(e) => { e.preventDefault(); scrollToSection('#faq'); }} className="block hover:text-[#E8C896] transition-colors">
               FAQ
             </a>
           </div>
           <div className="space-y-2.5">
-            <a href="#keynote-speakers" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#keynote-speakers" onClick={(e) => { e.preventDefault(); scrollToSection('#keynote-speakers'); }} className="block hover:text-[#E8C896] transition-colors">
               SPEAKERS
             </a>
-            <a href="#gallery" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#gallery" onClick={(e) => { e.preventDefault(); scrollToSection('#gallery'); }} className="block hover:text-[#E8C896] transition-colors">
               GALLERY
             </a>
-            <a href="#reviews" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#reviews" onClick={(e) => { e.preventDefault(); scrollToSection('#reviews'); }} className="block hover:text-[#E8C896] transition-colors">
               REVIEWS
             </a>
-            <a href="#team" className="block hover:text-[#E8C896] transition-colors">
+            <a href="#team" onClick={(e) => { e.preventDefault(); scrollToSection('#team'); }} className="block hover:text-[#E8C896] transition-colors">
               TEAM
             </a>
           </div>

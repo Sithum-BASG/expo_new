@@ -5,6 +5,7 @@ import { FaLinkedinIn, FaFacebookF, FaInstagram } from 'react-icons/fa6';
 import { ShinyButton } from '../components/ui/shiny-button';
 import { SocialTooltip, SocialItem } from '../components/ui/social-media';
 import { useIsInView } from '../hooks/useIsInView';
+import { scrollToSection } from '../lib/sectionNavigation';
 
 export interface FeaturedHighlight {
   id: string;
@@ -117,15 +118,7 @@ export default function HeroSection() {
   const activeItem = FEATURED_HIGHLIGHTS[activeIndex];
 
   const handleScrollTo = (targetId: string) => {
-    const id = targetId.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) {
-      if ((window as any).__lenis) {
-        (window as any).__lenis.scrollTo(el, { offset: 0, duration: 1.2 });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
+    scrollToSection(targetId, 1.2);
   };
 
   return (

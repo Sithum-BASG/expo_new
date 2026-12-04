@@ -14,17 +14,19 @@ import AboutSection from './sections/AboutSection';
 import FooterSection from './sections/FooterSection';
 import HeroSection from './sections/HeroSection';
 import StatsSection from './sections/StatsSection';
-import GallerySection from './sections/GallerySection';
-import InterviewHighlightsSection from './sections/InterviewHighlightsSection';
-import KeynoteSpeakersSection from './sections/KeynoteSpeakersSection';
-import PartnersSection from './sections/PartnersSection';
-import QASection from './sections/QASection';
-import ReviewsSection from './sections/ReviewsSection';
-import TeamSection from './sections/TeamSection';
 // TechEventHubSection temporarily removed per user request (kept in timeline)
-import YouTubeChannelSection from './sections/YouTubeChannelSection';
 import TimelineSection from './sections/TimelineSection';
+import LazySection from './components/LazySection';
+import { forceMountSection, scrollToSection } from './lib/sectionNavigation';
 
+const YouTubeChannelSection = lazy(() => import('./sections/YouTubeChannelSection'));
+const KeynoteSpeakersSection = lazy(() => import('./sections/KeynoteSpeakersSection'));
+const InterviewHighlightsSection = lazy(() => import('./sections/InterviewHighlightsSection'));
+const GallerySection = lazy(() => import('./sections/GallerySection'));
+const ReviewsSection = lazy(() => import('./sections/ReviewsSection'));
+const PartnersSection = lazy(() => import('./sections/PartnersSection'));
+const TeamSection = lazy(() => import('./sections/TeamSection'));
+const QASection = lazy(() => import('./sections/QASection'));
 const MagazineReaderPage = lazy(() => import('./pages/MagazineReaderPage'));
 import SiteLoadingScreen from './components/SiteLoadingScreen';
 
@@ -68,15 +70,37 @@ export default function App() {
   useEffect(() => {
     if (currentPath.startsWith('/magazine-reader')) return;
 
-    // Ensure site starts at the top (#hero) on fresh page loads
+    // Ensure site starts at #hero or scrolls cleanly to initial #hash target (e.g. /#about)
     if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    } else {
+      const hashId = decodeURIComponent(window.location.hash.slice(1));
+      if (hashId) {
+        forceMountSection(hashId);
+        window.requestAnimationFrame(() => {
+          const target = document.getElementById(hashId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+          }
+        });
+      }
     }
+
+    const handleHashChange = () => {
+      if (!window.location.hash) return;
+      const hashId = decodeURIComponent(window.location.hash.slice(1));
+      if (hashId) scrollToSection(hashId);
+    };
+    window.addEventListener('hashchange', handleHashChange);
 
     // Touch-primary devices keep native momentum scrolling (syncTouch is false),
     // so skip Lenis listeners and continuous GSAP ticker callbacks on touch screens.
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
-    if (isCoarsePointer) return;
+    if (isCoarsePointer) {
+      return () => {
+        window.removeEventListener('hashchange', handleHashChange);
+      };
+    }
 
     const lenis = new Lenis({
       duration: 0.9,
@@ -102,6 +126,7 @@ export default function App() {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      window.removeEventListener('hashchange', handleHashChange);
       lenis.off('scroll', ScrollTrigger.update);
       gsap.ticker.remove(updateLenis);
       lenis.destroy();
@@ -171,14 +196,30 @@ export default function App() {
           </div>
 
           {/* Standalone TechEventHubSection removed temporarily - retained in Timeline */}
-          <YouTubeChannelSection />
-          <KeynoteSpeakersSection />
-          <InterviewHighlightsSection />
-          <GallerySection />
-          <ReviewsSection />
-          <PartnersSection />
-          <TeamSection />
-          <QASection />
+          <LazySection id="voices-of-vision" minHeightClassName="min-h-[1308px] md:min-h-[1620px]">
+            <YouTubeChannelSection />
+          </LazySection>
+          <LazySection id="keynote-speakers" minHeightClassName="min-h-[1378px] md:min-h-[1362px]">
+            <KeynoteSpeakersSection />
+          </LazySection>
+          <LazySection id="interviews" minHeightClassName="min-h-[1350px] md:min-h-[1090px]">
+            <InterviewHighlightsSection />
+          </LazySection>
+          <LazySection id="gallery" minHeightClassName="min-h-[2683px] md:min-h-[1138px]">
+            <GallerySection />
+          </LazySection>
+          <LazySection id="reviews" minHeightClassName="min-h-[1060px] md:min-h-[949px]">
+            <ReviewsSection />
+          </LazySection>
+          <LazySection id="partners" minHeightClassName="min-h-[2375px] md:min-h-[1597px]">
+            <PartnersSection />
+          </LazySection>
+          <LazySection id="team" minHeightClassName="min-h-[823px] md:min-h-[900px]">
+            <TeamSection />
+          </LazySection>
+          <LazySection id="faq" minHeightClassName="min-h-[1511px] md:min-h-[1416px]">
+            <QASection />
+          </LazySection>
         </div>
       </div>
 
