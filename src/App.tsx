@@ -66,16 +66,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (window.__lenis) {
-      if (!isSiteLoaded) {
-        window.__lenis.stop();
-      } else {
-        window.__lenis.start();
-      }
-    }
-  }, [isSiteLoaded]);
-
-  useEffect(() => {
     if (currentPath.startsWith('/magazine-reader')) return;
 
     const lenis = new Lenis({

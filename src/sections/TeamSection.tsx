@@ -298,7 +298,7 @@ export default function TeamSection() {
                   <div
                     key={member.id}
                     onClick={() => setCurrentIndex(index)}
-                    className="absolute transition-all duration-500 ease-out cursor-pointer flex items-center justify-center"
+                    className="absolute transition-[transform,opacity,filter] duration-500 ease-out cursor-pointer flex items-center justify-center"
                     style={{
                       transform: `
                         translateX(${pos * (isMobile ? 55 : 48)}%) 
@@ -307,9 +307,10 @@ export default function TeamSection() {
                         translateZ(${isCenter ? 40 : 0}px)
                       `,
                       zIndex: isCenter ? 20 : isAdjacent ? 10 : isSecondAdjacent ? 5 : 1,
-                      opacity: isCenter ? 1 : isAdjacent ? 0.85 : 0.45,
+                      opacity: isCenter ? 1 : isAdjacent ? 0.85 : isSecondAdjacent ? 0.45 : 0,
                       filter: isCenter ? 'none' : isMobile ? 'none' : 'blur(1px)',
-                      visibility: Math.abs(pos) > 2 ? 'hidden' : 'visible',
+                      visibility: Math.abs(pos) > 3 ? 'hidden' : 'visible',
+                      pointerEvents: Math.abs(pos) > 2 ? 'none' : 'auto',
                     }}
                   >
                     <TeamMemberCard

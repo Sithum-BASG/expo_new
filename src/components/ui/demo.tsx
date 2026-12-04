@@ -179,11 +179,11 @@ function ProcessCardItem({
       {phase.id === "process-2" && (
         <div id="techevent-hub" className="absolute -top-24 left-0 pointer-events-none" />
       )}
-      <div className="group relative rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121212] shadow-[0_25px_60px_rgba(0,0,0,0.95)] transition-colors duration-200 hover:border-[#B8894F]/50 overflow-hidden">
+      <div className="group relative w-full h-[340px] sm:h-[440px] flex flex-col rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121212] shadow-[0_25px_60px_rgba(0,0,0,0.95)] transition-colors duration-200 hover:border-[#B8894F]/50 overflow-hidden">
         {/* Top Tab Header Bar (Always cleanly exposed at top margin) */}
         <div
           onClick={() => onSelect(index)}
-          className="flex items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4 border-b border-white/10 bg-[#181818] cursor-pointer hover:bg-[#1f1f1f] transition-colors select-none"
+          className="flex items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4 border-b border-white/10 bg-[#181818] cursor-pointer hover:bg-[#1f1f1f] transition-colors select-none shrink-0"
           title={`Click to jump to ${phase.title}`}
         >
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
@@ -206,57 +206,59 @@ function ProcessCardItem({
         </div>
 
         {/* Card Body Content */}
-        <div className="p-3.5 sm:p-6 md:p-8 space-y-2.5 sm:space-y-5 max-h-[calc(100vh-200px)] sm:max-h-[500px] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-          {/* YouTube-style Subscribe Bar for Voices of Vision */}
-          {phase.id === "process-1" && (
-            <div className="flex items-center justify-between gap-2.5 sm:gap-3 bg-white rounded-xl sm:rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-black shadow-[0_10px_25px_rgba(0,0,0,0.5)] border border-neutral-200 max-w-lg">
-              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="relative size-7 sm:size-10 rounded-full border-2 border-red-600 p-0.5 overflow-hidden shrink-0 bg-neutral-900">
-                  <img
-                    src="/podcast-logo-v3.webp"
-                    alt="Voices of Vision Podcast Logo — Exposition, University of Kelaniya"
-                    width={120}
-                    height={120}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (!target.dataset.fallbackApplied) {
-                        target.dataset.fallbackApplied = '1';
-                        target.src = '/podcast-logo-v3.png';
-                      }
-                    }}
-                    className="w-full h-full object-cover rounded-full"
-                  />
+        <div className="flex-1 min-h-0 flex flex-col justify-between p-3.5 sm:p-6 gap-2.5 sm:gap-4 overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="space-y-2.5 sm:space-y-3.5">
+            {/* YouTube-style Subscribe Bar for Voices of Vision */}
+            {phase.id === "process-1" && (
+              <div className="flex items-center justify-between gap-2.5 sm:gap-3 bg-white rounded-xl sm:rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-black shadow-[0_10px_25px_rgba(0,0,0,0.5)] border border-neutral-200 max-w-lg">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <div className="relative size-7 sm:size-10 rounded-full border-2 border-red-600 p-0.5 overflow-hidden shrink-0 bg-neutral-900">
+                    <img
+                      src="/podcast-logo-v3.webp"
+                      alt="Voices of Vision Podcast Logo — Exposition, University of Kelaniya"
+                      width={120}
+                      height={120}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (!target.dataset.fallbackApplied) {
+                          target.dataset.fallbackApplied = '1';
+                          target.src = '/podcast-logo-v3.png';
+                        }
+                      }}
+                      className="w-full h-full object-cover rounded-full"
+                    />
+                  </div>
+                  <div className="flex flex-col min-w-0 leading-tight">
+                    <span className="text-[0.7rem] sm:text-sm font-extrabold uppercase tracking-tight text-neutral-900 truncate">
+                      Voices of Vision
+                    </span>
+                    <span className="text-[0.6rem] sm:text-[0.65rem] font-medium text-neutral-500 truncate">
+                      Official Podcast Channel
+                    </span>
+                  </div>
                 </div>
-                <div className="flex flex-col min-w-0 leading-tight">
-                  <span className="text-[0.7rem] sm:text-sm font-extrabold uppercase tracking-tight text-neutral-900 truncate">
-                    Voices of Vision
-                  </span>
-                  <span className="text-[0.6rem] sm:text-[0.65rem] font-medium text-neutral-500 truncate">
-                    Official Podcast Channel
-                  </span>
-                </div>
+
+                <a
+                  href="https://www.youtube.com/@VoicesofVision"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 sm:gap-1.5 bg-red-600 hover:bg-red-700 active:scale-95 transition-all text-white text-[0.65rem] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 sm:px-4 py-1 sm:py-2 rounded-full shadow-md shrink-0 cursor-pointer"
+                >
+                  <span>Subscribe</span>
+                  <Bell className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" />
+                </a>
               </div>
+            )}
 
-              <a
-                href="https://www.youtube.com/@VoicesofVision"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 sm:gap-1.5 bg-red-600 hover:bg-red-700 active:scale-95 transition-all text-white text-[0.65rem] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 sm:px-4 py-1 sm:py-2 rounded-full shadow-md shrink-0 cursor-pointer"
-              >
-                <span>Subscribe</span>
-                <Bell className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" />
-              </a>
-            </div>
-          )}
-
-          <p className="text-neutral-200 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
-            {phase.description}
-          </p>
+            <p className="text-neutral-200 text-xs sm:text-base leading-relaxed font-normal w-full">
+              {phase.description}
+            </p>
+          </div>
 
           {phase.isComingSoon ? (
-            <div className="flex flex-col items-center justify-center py-6 sm:py-10 px-3 sm:px-6 rounded-2xl border border-[#B8894F]/30 bg-gradient-to-br from-[#181818] via-[#121212] to-[#0A0A0A] shadow-inner text-center space-y-2.5 sm:space-y-3">
+            <div className="flex-1 min-h-0 flex flex-col items-center justify-center py-5 sm:py-6 px-3 sm:px-6 rounded-2xl border border-[#B8894F]/30 bg-gradient-to-br from-[#181818] via-[#121212] to-[#0A0A0A] shadow-inner text-center space-y-2 sm:space-y-2.5">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#B8894F]/15 px-3.5 py-1 border border-[#B8894F]/40 text-[#E8C896] text-xs sm:text-sm font-bold uppercase tracking-widest animate-pulse">
                 <span>Coming Soon</span>
               </div>
@@ -265,8 +267,8 @@ function ProcessCardItem({
               </p>
             </div>
           ) : (
-            <div className="flex flex-row sm:grid sm:grid-cols-2 gap-3.5 sm:gap-5 items-center pt-1">
-              <div className="relative overflow-hidden rounded-full sm:rounded-2xl border border-white/10 size-16 sm:size-auto sm:w-full sm:h-36 bg-[#0a0a0a] flex items-center justify-center shrink-0 shadow-md">
+            <div className="flex-1 min-h-0 flex flex-row sm:grid sm:grid-cols-2 gap-3.5 sm:gap-5 items-center sm:items-stretch pt-1">
+              <div className="relative overflow-hidden rounded-2xl border border-white/10 w-24 h-24 sm:w-full sm:h-full sm:min-h-[150px] bg-[#0a0a0a] flex items-center justify-center shrink-0 shadow-md">
                 <img
                   src={phase.image}
                   alt={`${phase.title} — Exposition Initiative, University of Kelaniya`}
@@ -279,9 +281,9 @@ function ProcessCardItem({
                       target.src = phase.fallbackImage;
                     }
                   }}
-                  className={`w-full h-full rounded-full sm:rounded-none ${
+                  className={`w-full h-full ${
                     phase.id === "process-1" || phase.image.includes("podcast") || phase.image.includes("logo")
-                      ? "object-contain p-2"
+                      ? "object-contain p-2 sm:p-4"
                       : phase.id === "process-4"
                       ? "object-cover object-[center_18%]"
                       : phase.id === "process-5"
@@ -296,7 +298,7 @@ function ProcessCardItem({
                 <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/80 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              <div className="flex flex-col gap-1.5 sm:gap-3 flex-1 min-w-0">
+              <div className="flex flex-col justify-center gap-1.5 sm:gap-3 flex-1 min-w-0">
                 <span className="text-[0.7rem] sm:text-xs font-bold uppercase tracking-wider text-[#E8C896]">
                   Key Highlights
                 </span>
@@ -451,7 +453,7 @@ export const DemoDark = () => {
           {/* Cards Stack Stage: tabs permanently stand in their assigned positions */}
           <div
             className="relative flex-1 min-w-0 w-full"
-            style={{ height: isMobile ? "540px" : "620px" }}
+            style={{ height: isMobile ? "540px" : "670px" }}
           >
             {PROCESS_PHASES.map((phase, index) => {
               const stickyTop = index * tabMargin
