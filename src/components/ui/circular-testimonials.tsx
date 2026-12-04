@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { useIsInView } from "@/hooks/useIsInView";
 
 export interface Testimonial {
   quote: string;
@@ -65,8 +66,10 @@ export const CircularTestimonials = ({
   const [containerWidth, setContainerWidth] = useState(1200);
   const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
 
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const autoplayIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const isInView = useIsInView(wrapperRef, { rootMargin: "150px 0px" });
 
   const testimonialsLength = useMemo(() => testimonials.length, [testimonials]);
   const activeTestimonial = useMemo(
@@ -74,21 +77,30 @@ export const CircularTestimonials = ({
     [activeIndex, testimonials]
   );
 
-  // Responsive gap calculation
+  // Responsive gap calculation (batched in rAF to avoid post-commit forced reflow)
   useEffect(() => {
-    function handleResize() {
+    let rafId: number | null = null;
+    function measure() {
+      rafId = null;
       if (imageContainerRef.current) {
         setContainerWidth(imageContainerRef.current.offsetWidth);
       }
     }
+    function handleResize() {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(measure);
+    }
     handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
-  // Autoplay
+  // Autoplay only while near/inside the viewport
   useEffect(() => {
-    if (autoplay) {
+    if (autoplay && isInView) {
       autoplayIntervalRef.current = setInterval(() => {
         setActiveIndex((prev) => (prev + 1) % testimonialsLength);
       }, 5000);
@@ -96,7 +108,7 @@ export const CircularTestimonials = ({
     return () => {
       if (autoplayIntervalRef.current) clearInterval(autoplayIntervalRef.current);
     };
-  }, [autoplay, testimonialsLength]);
+  }, [autoplay, isInView, testimonialsLength]);
 
   // Navigation handlers
   const handleNext = useCallback(() => {
@@ -172,7 +184,7 @@ export const CircularTestimonials = ({
   if (!activeTestimonial) return null;
 
   return (
-    <div className="w-full max-w-5xl p-0">
+    <div ref={wrapperRef} className="w-full max-w-5xl p-0">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
         {/* Images Perspective Container */}
         <div

@@ -26,6 +26,11 @@ export interface MarqueeProps extends ComponentPropsWithoutRef<'div'> {
    */
   vertical?: boolean;
   /**
+   * Pause marquee animation while off-screen
+   * @default false
+   */
+  paused?: boolean;
+  /**
    * Number of times to repeat the content
    * @default 4
    */
@@ -52,6 +57,7 @@ export function Marquee({
   className,
   reverse = false,
   pauseOnHover = false,
+  paused = false,
   children,
   vertical = false,
   repeat = 2,
@@ -74,6 +80,7 @@ export function Marquee({
           'flex-row': !vertical,
           'flex-col': vertical,
         },
+        paused && '[&>[data-track]]:[animation-play-state:paused]',
         className,
       )}
       aria-label={ariaLabel}
@@ -87,6 +94,7 @@ export function Marquee({
             {Array.from({ length: repeat }, (_, i) => (
               <div
                 key={i}
+                data-track=""
                 className={cn(
                   !vertical ? 'flex-row [gap:var(--gap)]' : 'flex-col [gap:var(--gap)]',
                   'flex shrink-0 justify-around',

@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Marquee } from '@/components/ui/3d-testimonails';
 import ScrollReveal from '../components/ScrollReveal';
 import { useBatchReveal } from '../hooks/useBatchReveal';
+import { useIsInView } from '../hooks/useIsInView';
 import {
   Star,
   ChevronLeft,
@@ -303,9 +304,30 @@ function ReviewCard({
 }
 
 export default function ReviewsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useIsInView(sectionRef, { rootMargin: '150px 0px' });
+  const [showCol5, setShowCol5] = useState(false);
+  const [showCol6, setShowCol6] = useState(false);
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const [spotlightSrc, setSpotlightSrc] = useState(FEATURED_REVIEWS[0].image);
   const [spotlightFailed, setSpotlightFailed] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mqLg = window.matchMedia('(min-width: 1024px)');
+    const mqXl = window.matchMedia('(min-width: 1280px)');
+    const update = () => {
+      setShowCol5(mqLg.matches);
+      setShowCol6(mqXl.matches);
+    };
+    update();
+    mqLg.addEventListener('change', update);
+    mqXl.addEventListener('change', update);
+    return () => {
+      mqLg.removeEventListener('change', update);
+      mqXl.removeEventListener('change', update);
+    };
+  }, []);
 
   const activeFeatured = FEATURED_REVIEWS[featuredIndex];
 
@@ -320,14 +342,15 @@ export default function ReviewsSection() {
     y: 40,
   });
 
-  // Automatic 5-second carousel cycle through all reviews
+  // Automatic 5-second carousel cycle only while section is near/in view
   useEffect(() => {
+    if (!isInView) return;
     const timer = setInterval(() => {
       setFeaturedIndex((prev) => (prev + 1) % FEATURED_REVIEWS.length);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [isInView]);
 
   const handlePrev = () => {
     setFeaturedIndex((prev) => (prev - 1 + FEATURED_REVIEWS.length) % FEATURED_REVIEWS.length);
@@ -339,6 +362,7 @@ export default function ReviewsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="reviews"
       className="relative z-10 min-h-screen bg-transparent px-[5%] py-14 sm:py-20 md:py-24 overflow-hidden w-full"
     >
@@ -352,46 +376,50 @@ export default function ReviewsSection() {
           }}
         >
           {/* Column 1 (downwards) */}
-          <Marquee vertical repeat={2} className="[--duration:28s]">
+          <Marquee vertical repeat={2} paused={!isInView} className="[--duration:28s]">
             {REVIEWS_DATA.slice(0, 5).map((review, i) => (
               <ReviewCard key={`${review.username}-1-${i}`} {...review} />
             ))}
           </Marquee>
 
           {/* Column 2 (upwards) */}
-          <Marquee vertical reverse repeat={2} className="[--duration:34s]">
+          <Marquee vertical reverse repeat={2} paused={!isInView} className="[--duration:34s]">
             {REVIEWS_DATA.slice(3, 8).map((review, i) => (
               <ReviewCard key={`${review.username}-2-${i}`} {...review} />
             ))}
           </Marquee>
 
           {/* Column 3 (downwards) */}
-          <Marquee vertical repeat={2} className="[--duration:26s]">
+          <Marquee vertical repeat={2} paused={!isInView} className="[--duration:26s]">
             {REVIEWS_DATA.slice(4, 9).map((review, i) => (
               <ReviewCard key={`${review.username}-3-${i}`} {...review} />
             ))}
           </Marquee>
 
           {/* Column 4 (upwards) */}
-          <Marquee vertical reverse repeat={2} className="[--duration:32s]">
+          <Marquee vertical reverse repeat={2} paused={!isInView} className="[--duration:32s]">
             {REVIEWS_DATA.slice(0, 6).map((review, i) => (
               <ReviewCard key={`${review.username}-4-${i}`} {...review} />
             ))}
           </Marquee>
 
           {/* Column 5 (downwards on large screens) */}
-          <Marquee vertical repeat={2} className="hidden lg:flex [--duration:30s]">
-            {REVIEWS_DATA.slice(2, 7).map((review, i) => (
-              <ReviewCard key={`${review.username}-5-${i}`} {...review} />
-            ))}
-          </Marquee>
+          {showCol5 && (
+            <Marquee vertical repeat={2} paused={!isInView} className="hidden lg:flex [--duration:30s]">
+              {REVIEWS_DATA.slice(2, 7).map((review, i) => (
+                <ReviewCard key={`${review.username}-5-${i}`} {...review} />
+              ))}
+            </Marquee>
+          )}
 
           {/* Column 6 (upwards on xl screens) */}
-          <Marquee vertical reverse repeat={2} className="hidden xl:flex [--duration:36s]">
-            {REVIEWS_DATA.slice(1, 6).map((review, i) => (
-              <ReviewCard key={`${review.username}-6-${i}`} {...review} />
-            ))}
-          </Marquee>
+          {showCol6 && (
+            <Marquee vertical reverse repeat={2} paused={!isInView} className="hidden xl:flex [--duration:36s]">
+              {REVIEWS_DATA.slice(1, 6).map((review, i) => (
+                <ReviewCard key={`${review.username}-6-${i}`} {...review} />
+              ))}
+            </Marquee>
+          )}
         </div>
 
         {/* Seamless Edge Fade Vignettes */}

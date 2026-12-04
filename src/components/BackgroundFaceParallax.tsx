@@ -1,10 +1,18 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 
 const LOGO_SRC = '/ExpoLogo.webp';
 const LOGO_FALLBACK = '/ExpoLogo.png';
 
 export default function BackgroundFaceParallax() {
   const { scrollYProgress } = useScroll();
+  const [isVisible, setIsVisible] = useState(false);
+
+  // Skip compositing/painting when watermark has faded completely (0% or >= 45%)
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const next = latest > 0 && latest < 0.45;
+    setIsVisible((prev) => (prev !== next ? next : prev));
+  });
 
   // Drift downward through the page
   const y = useTransform(scrollYProgress, [0, 1], ['-2vh', '45vh']);
@@ -22,11 +30,12 @@ export default function BackgroundFaceParallax() {
   return (
     <div
       aria-hidden="true"
+      style={{ visibility: isVisible ? 'visible' : 'hidden' }}
       className="fixed inset-0 pointer-events-none z-[1] overflow-hidden flex items-center justify-center"
     >
       <motion.div
         style={{ y, opacity, scale }}
-        className="w-[280px] sm:w-[380px] md:w-[500px] lg:w-[640px] xl:w-[740px] max-w-[85vw] transform-gpu will-change-transform"
+        className="w-[280px] sm:w-[380px] md:w-[500px] lg:w-[640px] xl:w-[740px] max-w-[85vw] transform-gpu"
       >
         <img
           src={LOGO_SRC}

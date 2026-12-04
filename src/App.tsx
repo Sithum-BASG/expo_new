@@ -68,6 +68,16 @@ export default function App() {
   useEffect(() => {
     if (currentPath.startsWith('/magazine-reader')) return;
 
+    // Ensure site starts at the top (#hero) on fresh page loads
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
+
+    // Touch-primary devices keep native momentum scrolling (syncTouch is false),
+    // so skip Lenis listeners and continuous GSAP ticker callbacks on touch screens.
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    if (isCoarsePointer) return;
+
     const lenis = new Lenis({
       duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -90,11 +100,6 @@ export default function App() {
     };
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
-
-    // Ensure site starts at the top (#hero) on fresh page loads
-    if (!window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-    }
 
     return () => {
       lenis.off('scroll', ScrollTrigger.update);

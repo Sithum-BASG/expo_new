@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { FaLinkedinIn, FaFacebookF, FaInstagram } from 'react-icons/fa6';
 import { ShinyButton } from '../components/ui/shiny-button';
 import { SocialTooltip, SocialItem } from '../components/ui/social-media';
+import { useIsInView } from '../hooks/useIsInView';
 
 export interface FeaturedHighlight {
   id: string;
@@ -102,15 +103,16 @@ export default function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const isInView = useIsInView(containerRef, { threshold: 0.05, initialInView: true });
 
-  // Auto-cycle through highlights every 5 seconds
+  // Auto-cycle through highlights every 5 seconds while in viewport
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || !isInView) return;
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % FEATURED_HIGHLIGHTS.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, isInView]);
 
   const activeItem = FEATURED_HIGHLIGHTS[activeIndex];
 
@@ -274,6 +276,7 @@ export default function HeroSection() {
                   <div
                     key={activeItem.id}
                     className="hero-btn-marquee flex w-max whitespace-nowrap items-center select-none"
+                    style={{ animationPlayState: isInView ? 'running' : 'paused' }}
                   >
                     <div className="flex items-center gap-3 pr-3 shrink-0">
                       <span>Explore {activeItem.title}</span>

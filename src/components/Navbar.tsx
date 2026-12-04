@@ -39,10 +39,12 @@ export default function Navbar() {
 
   useEffect(() => {
     let ticking = false;
+    let measureRaf: number | null = null;
 
     // Cache section bounding offsets to avoid querying layout on every RAF tick
     let sectionPositions: { id: string; top: number; height: number }[] = [];
     const measureSections = () => {
+      measureRaf = null;
       const sectionIds = NAV_LINKS.map((link) => link.href.replace('#', ''));
       sectionPositions = sectionIds
         .map((id) => {
@@ -53,7 +55,13 @@ export default function Navbar() {
         .filter(Boolean) as { id: string; top: number; height: number }[];
     };
 
-    measureSections();
+    const scheduleMeasure = () => {
+      if (measureRaf !== null) return;
+      measureRaf = window.requestAnimationFrame(() => {
+        measureSections();
+        handleScroll();
+      });
+    };
 
     const handleScroll = () => {
       if (!ticking) {
@@ -100,13 +108,15 @@ export default function Navbar() {
       }
     };
 
+    scheduleMeasure();
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', measureSections, { passive: true });
-    handleScroll();
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
 
     return () => {
+      if (measureRaf !== null) window.cancelAnimationFrame(measureRaf);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', measureSections);
+      window.removeEventListener('resize', scheduleMeasure);
     };
   }, []);
 

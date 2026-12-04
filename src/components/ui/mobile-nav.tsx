@@ -66,10 +66,12 @@ export function MobileNav({
   // Track active section and scroll state; auto-close menu on scroll
   useEffect(() => {
     let ticking = false;
+    let measureRaf: number | null = null;
 
     // Cache section bounding offsets to avoid repeated layout queries during scroll
     let sectionPositions: { id: string; top: number; height: number }[] = [];
     const measureSections = () => {
+      measureRaf = null;
       const sectionIds = items.map((item) => item.href.replace('#', ''));
       sectionPositions = sectionIds
         .map((id) => {
@@ -80,7 +82,13 @@ export function MobileNav({
         .filter(Boolean) as { id: string; top: number; height: number }[];
     };
 
-    measureSections();
+    const scheduleMeasure = () => {
+      if (measureRaf !== null) return;
+      measureRaf = window.requestAnimationFrame(() => {
+        measureSections();
+        handleScroll();
+      });
+    };
 
     const handleScroll = () => {
       if (!ticking) {
@@ -116,13 +124,15 @@ export function MobileNav({
       }
     };
 
+    scheduleMeasure();
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', measureSections, { passive: true });
-    handleScroll();
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
 
     return () => {
+      if (measureRaf !== null) window.cancelAnimationFrame(measureRaf);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', measureSections);
+      window.removeEventListener('resize', scheduleMeasure);
     };
   }, [items]);
 

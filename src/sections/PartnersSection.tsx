@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useIsInView } from '../hooks/useIsInView';
 import {
   Download,
   FileText,
@@ -185,6 +186,8 @@ export function LegacyPartnerCard({
 }
 
 export default function PartnersSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useIsInView(sectionRef, { rootMargin: '150px 0px' });
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -214,6 +217,7 @@ export default function PartnersSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="partners"
       className="relative z-10 bg-transparent px-[5%] py-14 sm:py-20 md:py-24 overflow-hidden w-full"
     >
@@ -295,6 +299,7 @@ export default function PartnersSection() {
         <ScrollReveal delay={0.15} y={50} className="relative w-full overflow-hidden mt-4 pt-2">
           <Marquee
             pauseOnHover
+            paused={!isInView}
             repeat={4}
             className="[--duration:40s] [--gap:1.25rem] py-2"
           >

@@ -326,12 +326,20 @@ export const DemoDark = () => {
   const [activePhaseIndex, setActivePhaseIndex] = useState(0)
 
   useEffect(() => {
+    let rafId: number | null = null;
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 640)
-    }
-    handleResize()
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        setIsMobile(window.innerWidth < 640);
+      });
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", handleResize);
+    };
   }, [])
 
   const tabMargin = isMobile ? TAB_MARGIN_MOBILE : TAB_MARGIN_DESKTOP

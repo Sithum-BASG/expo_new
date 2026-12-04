@@ -1,4 +1,4 @@
-import { useEffect, useRef, forwardRef } from 'react';
+import { useEffect, useRef, useState, forwardRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -185,6 +185,30 @@ export default function FooterSection({
   const shouldReduceMotion = useReducedMotion();
   const footerRef = useRef<HTMLElement>(null);
   const giantTextRef = useRef<HTMLDivElement>(null);
+  const [isFooterActive, setIsFooterActive] = useState(false);
+
+  // Pause background aurora & marquee animations while above #faq (sticky footer sits behind z-20 sections)
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      setIsFooterActive(true);
+      return;
+    }
+    const anchorEl = document.getElementById('faq') || footerRef.current;
+    if (!anchorEl) {
+      setIsFooterActive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const active =
+          entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 300;
+        setIsFooterActive(active);
+      },
+      { rootMargin: '300px 0px' }
+    );
+    observer.observe(anchorEl);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -225,7 +249,10 @@ export default function FooterSection({
       className="relative w-full bg-black text-[#9A9A9A] overflow-hidden select-none"
     >
       {/* Ambient Breathing Gold Aurora Glow & Background Tech Grid */}
-      <div className="footer-aurora absolute left-1/2 top-1/2 h-[50vh] w-[75vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[90px] pointer-events-none z-0" />
+      <div
+        className="footer-aurora absolute left-1/2 top-1/2 h-[50vh] w-[75vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[90px] pointer-events-none z-0"
+        style={{ animationPlayState: isFooterActive ? 'running' : 'paused' }}
+      />
       <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none" />
 
       {/* Giant Parallax Background Outlined Text */}
@@ -238,7 +265,10 @@ export default function FooterSection({
 
       {/* ================= 1. STRAIGHT MARQUEE STRIP ================= */}
       <div className="relative z-10 w-full overflow-hidden border-y border-[#B8894F]/20 bg-[#0C0C0C]/80 backdrop-blur-md py-2.5 shadow-xl">
-        <div className="flex w-max animate-footer-scroll-marquee text-[0.68rem] md:text-xs font-mono font-bold tracking-[0.25em] text-[#B8894F] uppercase">
+        <div
+          className="flex w-max animate-footer-scroll-marquee text-[0.68rem] md:text-xs font-mono font-bold tracking-[0.25em] text-[#B8894F] uppercase"
+          style={{ animationPlayState: isFooterActive ? 'running' : 'paused' }}
+        >
           <SymposiumMarqueeTrack />
           <SymposiumMarqueeTrack />
         </div>
