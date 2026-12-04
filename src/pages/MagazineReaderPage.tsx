@@ -7,28 +7,28 @@ const MAGAZINE_DATA: Record<string, { issueLabel: string; year: string; title: s
     year: '2021',
     title: 'EXPOSITION ISSUE 18 — 2021 EDITION',
     pdfUrl: '/resources/Exposition past magazines/Exposition Issue 18.pdf',
-    coverImg: '/magazines/issue-18-cover.jpg',
+    coverImg: '/magazines/issue-18-cover.webp',
   },
   '19': {
     issueLabel: 'ISSUE 19',
     year: '2023',
     title: 'EXPOSITION ISSUE 19 — 2023 EDITION',
     pdfUrl: '/resources/Exposition past magazines/Exposition Issue 19.pdf',
-    coverImg: '/magazines/issue-19-cover.jpg',
+    coverImg: '/magazines/issue-19-cover.webp',
   },
   '20': {
     issueLabel: 'ISSUE 20',
     year: '2024',
     title: 'EXPOSITION ISSUE 20 — 2024 EDITION',
     pdfUrl: '/magazines/Exposition-Issue-20.pdf',
-    coverImg: '/magazines/issue-20-cover.jpg',
+    coverImg: '/magazines/issue-20-cover.webp',
   },
   '21': {
     issueLabel: 'ISSUE 21',
     year: '2025',
     title: 'EXPOSITION ISSUE 21 — 2025 EDITION',
     pdfUrl: '/resources/Exposition past magazines/Exposition Issue 21.pdf',
-    coverImg: '/magazines/issue-21-cover.jpg',
+    coverImg: '/magazines/issue-21-cover.webp',
   },
 };
 

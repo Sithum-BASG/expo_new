@@ -12,7 +12,8 @@ const PAST_MAGAZINES = [
     readerUrl: '/magazine-reader?issue=18',
     title: 'EXPOSITION ISSUE 18 — 2021 EDITION',
     pdfUrl: '/resources/Exposition past magazines/Exposition Issue 18.pdf',
-    coverImg: '/magazines/issue-18-cover.jpg',
+    coverImg: '/magazines/issue-18-cover.webp',
+    fallbackCoverImg: '/magazines/issue-18-cover.jpg',
   },
   {
     issueNum: '19',
@@ -21,7 +22,8 @@ const PAST_MAGAZINES = [
     readerUrl: '/magazine-reader?issue=19',
     title: 'EXPOSITION ISSUE 19 — 2023 EDITION',
     pdfUrl: '/resources/Exposition past magazines/Exposition Issue 19.pdf',
-    coverImg: '/magazines/issue-19-cover.jpg',
+    coverImg: '/magazines/issue-19-cover.webp',
+    fallbackCoverImg: '/magazines/issue-19-cover.jpg',
   },
   {
     issueNum: '20',
@@ -30,7 +32,8 @@ const PAST_MAGAZINES = [
     readerUrl: '/magazine-reader?issue=20',
     title: 'EXPOSITION ISSUE 20 — 2024 EDITION',
     pdfUrl: '/magazines/Exposition-Issue-20.pdf',
-    coverImg: '/magazines/issue-20-cover.jpg',
+    coverImg: '/magazines/issue-20-cover.webp',
+    fallbackCoverImg: '/magazines/issue-20-cover.jpg',
   },
   {
     issueNum: '21',
@@ -39,7 +42,8 @@ const PAST_MAGAZINES = [
     readerUrl: '/magazine-reader?issue=21',
     title: 'EXPOSITION ISSUE 21 — 2025 EDITION',
     pdfUrl: '/resources/Exposition past magazines/Exposition Issue 21.pdf',
-    coverImg: '/magazines/issue-21-cover.jpg',
+    coverImg: '/magazines/issue-21-cover.webp',
+    fallbackCoverImg: '/magazines/issue-21-cover.jpg',
   },
 ];
 
@@ -107,8 +111,17 @@ export default function AboutSection() {
                     <img
                       src={mag.coverImg}
                       alt={`Exposition Magazine ${mag.issueLabel} Cover — University of Kelaniya`}
+                      width={432}
+                      height={611}
                       loading="lazy"
                       decoding="async"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (!target.dataset.fallbackApplied) {
+                          target.dataset.fallbackApplied = '1';
+                          target.src = mag.fallbackCoverImg;
+                        }
+                      }}
                       className="absolute inset-0 w-full h-full object-cover rounded-[inherit] transition-transform duration-500 ease-out group-hover/book:scale-[1.03]"
                     />
 

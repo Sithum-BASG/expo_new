@@ -6,6 +6,28 @@ interface SiteLoadingScreenProps {
   onComplete: () => void;
 }
 
+function getFinalLayoutRect(el: HTMLElement) {
+  let left = 0;
+  let top = 0;
+  let curr: HTMLElement | null = el;
+  let isFixed = false;
+  while (curr) {
+    left += curr.offsetLeft - curr.scrollLeft;
+    top += curr.offsetTop - curr.scrollTop;
+    if (window.getComputedStyle(curr).position === 'fixed') {
+      isFixed = true;
+      break;
+    }
+    curr = curr.offsetParent as HTMLElement | null;
+  }
+  return {
+    left: isFixed ? left : left - window.scrollX,
+    top: isFixed ? top : top - window.scrollY,
+    width: el.offsetWidth,
+    height: el.offsetHeight,
+  };
+}
+
 export default function SiteLoadingScreen({ onComplete }: SiteLoadingScreenProps) {
   // Phase 1: 'loading' -> loader spinning above logo
   // Phase 2: 'fading-loader' -> loader fades out
@@ -16,65 +38,49 @@ export default function SiteLoadingScreen({ onComplete }: SiteLoadingScreenProps
   const logoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Prevent background scrolling while loading screen is active
-    document.body.style.overflow = 'hidden';
+    let fadeTimer: number | undefined;
+    let flyTimer: number | undefined;
 
-    const minLoadTime = 1800; // 1.8s minimum presentation time
-    const startTime = Date.now();
+    fadeTimer = window.setTimeout(() => {
+      // Step 1: Fade out the loader
+      setPhase('fading-loader');
 
-    const triggerReady = () => {
-      const elapsed = Date.now() - startTime;
-      const remaining = Math.max(0, minLoadTime - elapsed);
+      // Step 2: Measure hero logo at its final layout position and start flying logo transition
+      flyTimer = window.setTimeout(() => {
+        if (logoRef.current) {
+          const currentRect = getFinalLayoutRect(logoRef.current);
+          const targetId = window.innerWidth < 640 ? 'hero-mobile-logo' : 'hero-desktop-logo';
+          const targetEl = document.getElementById(targetId);
 
-      setTimeout(() => {
-        // Step 1: Fade out the loader
-        setPhase('fading-loader');
+          if (targetEl && targetEl.offsetHeight > 0 && currentRect.height > 0) {
+            const targetRect = getFinalLayoutRect(targetEl);
+            const scale = targetRect.height / currentRect.height;
+            const currentCenterX = currentRect.left + currentRect.width / 2;
+            const currentCenterY = currentRect.top + currentRect.height / 2;
+            const targetCenterX = targetRect.left + targetRect.width / 2;
+            const targetCenterY = targetRect.top + targetRect.height / 2;
 
-        // Step 2: Measure hero logo and start flying logo transition
-        setTimeout(() => {
-          if (logoRef.current) {
-            const currentRect = logoRef.current.getBoundingClientRect();
-            const targetId = window.innerWidth < 640 ? 'hero-mobile-logo' : 'hero-desktop-logo';
-            const targetEl = document.getElementById(targetId);
-
-            if (targetEl) {
-              const targetRect = targetEl.getBoundingClientRect();
-              const scale = targetRect.height / currentRect.height;
-              // Align center to center, then adjust for scale
-              const currentCenterX = currentRect.left + currentRect.width / 2;
-              const currentCenterY = currentRect.top + currentRect.height / 2;
-              const targetCenterX = targetRect.left + targetRect.width / 2;
-              const targetCenterY = targetRect.top + targetRect.height / 2;
-
-              setLogoTarget({
-                x: targetCenterX - currentCenterX,
-                y: targetCenterY - currentCenterY,
-                scale,
-              });
-            } else {
-              setLogoTarget({ x: 0, y: -100, scale: 0.8 });
-            }
+            setLogoTarget({
+              x: targetCenterX - currentCenterX,
+              y: targetCenterY - currentCenterY,
+              scale,
+            });
+          } else {
+            setLogoTarget({ x: 0, y: -100, scale: 0.8 });
           }
-          setPhase('flying-logo');
-        }, 350);
-      }, remaining);
-    };
-
-    if (document.readyState === 'complete') {
-      triggerReady();
-    } else {
-      window.addEventListener('load', triggerReady);
-    }
+        }
+        setPhase('flying-logo');
+      }, 250);
+    }, 450);
 
     return () => {
-      window.removeEventListener('load', triggerReady);
-      document.body.style.overflow = '';
+      if (fadeTimer) window.clearTimeout(fadeTimer);
+      if (flyTimer) window.clearTimeout(flyTimer);
     };
   }, []);
 
   const handleFlightComplete = () => {
     setPhase('done');
-    document.body.style.overflow = '';
     onComplete();
   };
 
@@ -91,7 +97,7 @@ export default function SiteLoadingScreen({ onComplete }: SiteLoadingScreenProps
           opacity: phase === 'flying-logo' ? [1, 1, 0] : 1,
         }}
         transition={{
-          duration: 0.85,
+          duration: 0.65,
           times: [0, 0.6, 1],
           ease: 'easeInOut',
         }}
@@ -100,7 +106,7 @@ export default function SiteLoadingScreen({ onComplete }: SiteLoadingScreenProps
             handleFlightComplete();
           }
         }}
-        className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0C0C0C] select-none pointer-events-auto overflow-hidden"
+        className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0C0C0C]/70 backdrop-blur-[2px] select-none pointer-events-none overflow-hidden"
       >
         {/* Soft Ambient Gold Glow */}
         <motion.div
@@ -127,7 +133,7 @@ export default function SiteLoadingScreen({ onComplete }: SiteLoadingScreenProps
               y: phase === 'loading' ? 0 : -20,
             }}
             transition={{
-              duration: 0.4,
+              duration: 0.3,
               ease: [0.16, 1, 0.3, 1],
             }}
             className="flex items-center justify-center mb-6 sm:mb-8"
@@ -157,13 +163,12 @@ export default function SiteLoadingScreen({ onComplete }: SiteLoadingScreenProps
             transition={
               phase === 'flying-logo'
                 ? {
-                    duration: 0.85,
+                    duration: 0.65,
                     ease: [0.22, 1, 0.36, 1],
-                    opacity: { duration: 0.85, times: [0, 0.85, 1] },
+                    opacity: { duration: 0.65, times: [0, 0.85, 1] },
                   }
                 : {
-                    duration: 0.6,
-                    delay: 0.15,
+                    duration: 0.35,
                     ease: 'easeOut',
                   }
             }
@@ -172,6 +177,8 @@ export default function SiteLoadingScreen({ onComplete }: SiteLoadingScreenProps
             <img
               src="/resources/Expo_Issue_22_logo.svg"
               alt="Exposition — University of Kelaniya"
+              width={1420}
+              height={307}
               className="h-14 sm:h-16 md:h-20 w-auto object-contain filter drop-shadow-[0_4px_25px_rgba(232,200,150,0.45)]"
               draggable={false}
             />

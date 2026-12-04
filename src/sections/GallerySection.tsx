@@ -1,10 +1,8 @@
-import { useState, useMemo } from 'react';
-import Lightbox from 'yet-another-react-lightbox';
-import Captions from 'yet-another-react-lightbox/plugins/captions';
-import 'yet-another-react-lightbox/styles.css';
-import 'yet-another-react-lightbox/plugins/captions.css';
+import { lazy, Suspense, useState, useMemo } from 'react';
 import ScrollReveal from '../components/ScrollReveal';
 import { useBatchReveal } from '../hooks/useBatchReveal';
+
+const GalleryLightbox = lazy(() => import('../components/GalleryLightbox'));
 
 export type GalleryItem = {
   id: string;
@@ -20,28 +18,28 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Token of Appreciation',
     subtitle: 'Issue 19 Ceremony',
     description: 'Distinguished guests exchanging tokens of appreciation during the Exposition Issue 19 launch ceremony.',
-    src: '/resources/gallery/ (1).webp',
+    src: '/resources/gallery/ (1)-opt.webp',
   },
   {
     id: 'magazine-presentation',
     title: 'Magazine Presentation',
     subtitle: 'Guest of Honour',
     description: 'The guest of honour receiving the latest edition of the Exposition magazine on stage.',
-    src: '/resources/gallery/ (2).webp',
+    src: '/resources/gallery/ (2)-opt.webp',
   },
   {
     id: 'audience-interaction',
     title: 'Audience Interaction',
     subtitle: 'Connecting Leaders',
     description: 'A keynote guest greeting audience members, bridging the gap between industry leaders and students.',
-    src: '/resources/gallery/ (3).webp',
+    src: '/resources/gallery/ (3)-opt.webp',
   },
   {
     id: 'panelist-welcome',
     title: 'Panelist Welcome',
     subtitle: 'Industry Dialogue',
     description: 'Panelists greeting each other on stage ahead of an engaging industry dialogue session.',
-    src: '/resources/gallery/ (4).webp',
+    src: '/resources/gallery/ (4)-opt.webp',
   },
   {
     id: 'keynote-speech',
@@ -55,7 +53,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Open Forum',
     subtitle: 'Audience Q&A Session',
     description: 'A senior guest engaging with the audience during an open forum Q&A, with students and faculty in attendance.',
-    src: '/resources/gallery/ (6).webp',
+    src: '/resources/gallery/ (6)-opt.webp',
   },
   {
     id: 'issue-in-hand',
@@ -99,8 +97,17 @@ function TorchlightGalleryTile({
       <img
         src={src}
         alt={alt}
+        width={1200}
+        height={900}
         loading="lazy"
         decoding="async"
+        onError={(e) => {
+          const target = e.currentTarget;
+          if (!target.dataset.fallbackApplied && src.endsWith('-opt.webp')) {
+            target.dataset.fallbackApplied = '1';
+            target.src = src.replace(/-opt\.webp$/, '.webp');
+          }
+        }}
         className="w-full h-full object-cover filter grayscale contrast-125 brightness-90 group-hover:grayscale-0 group-hover:contrast-105 group-hover:brightness-105 transition-all duration-500 group-hover:scale-105"
       />
 
@@ -312,29 +319,23 @@ export default function GallerySection() {
 
       </div>
 
-      {/* Lightbox Component */}
-      <Lightbox
-        open={lightboxIndex >= 0}
-        close={() => setLightboxIndex(-1)}
-        index={Math.max(0, lightboxIndex)}
-        slides={slides}
-        plugins={[Captions]}
-        captions={{ descriptionTextAlign: 'start', descriptionMaxLines: 6 }}
-        controller={{ closeOnBackdropClick: true }}
-        styles={{
-          container: { backgroundColor: 'rgba(12, 12, 12, 0.95)' },
-          captionsTitle: {
-            color: '#E8C896',
-            fontFamily: 'Kanit, sans-serif',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-          },
-          captionsDescription: {
-            color: '#D8D8D8',
-            fontFamily: 'Kanit, sans-serif',
-          },
-        }}
-      />
+      {/* Lightbox Component (lazy-loaded only when opened) */}
+      {lightboxIndex >= 0 && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center text-[#E8C896] font-mono text-xs uppercase tracking-widest">
+              Loading Gallery...
+            </div>
+          }
+        >
+          <GalleryLightbox
+            open={lightboxIndex >= 0}
+            close={() => setLightboxIndex(-1)}
+            index={Math.max(0, lightboxIndex)}
+            slides={slides}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

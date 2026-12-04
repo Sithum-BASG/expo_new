@@ -4,12 +4,18 @@ import { ArrowUpRight } from 'lucide-react';
 import { FaLinkedinIn, FaFacebookF, FaInstagram } from 'react-icons/fa6';
 import { ShinyButton } from '../components/ui/shiny-button';
 import { SocialTooltip, SocialItem } from '../components/ui/social-media';
+import { useIsInView } from '../hooks/useIsInView';
+import { scrollToSection } from '../lib/sectionNavigation';
 
 export interface FeaturedHighlight {
   id: string;
   title: string;
   subtitle: string;
   image: string;
+  thumbImage: string;
+  fallbackImage?: string;
+  width: number;
+  height: number;
   targetId: string;
 }
 
@@ -19,34 +25,53 @@ export const FEATURED_HIGHLIGHTS: FeaturedHighlight[] = [
     title: 'Keynote Address',
     subtitle: 'Industry Leadership Summit',
     image: '/resources/hero/1 (0).webp',
+    thumbImage: '/resources/hero/1 (0)-thumb.webp',
+    width: 1200,
+    height: 900,
     targetId: 'about',
   },
   {
     id: 'h-2',
     title: 'Award Presentation',
     subtitle: 'Recognizing Excellence',
-    image: '/resources/hero/1 (1).jpg',
+    image: '/resources/hero/1 (1).webp',
+    thumbImage: '/resources/hero/1 (1)-thumb.webp',
+    fallbackImage: '/resources/hero/1 (1).jpg',
+    width: 1920,
+    height: 1282,
     targetId: 'process-card-process-2',
   },
   {
     id: 'h-3',
     title: 'Magazine Unveiling',
     subtitle: 'Exposition Issue Launch',
-    image: '/resources/hero/1 (2).jpg',
+    image: '/resources/hero/1 (2)-opt.webp',
+    thumbImage: '/resources/hero/1 (2)-thumb.webp',
+    fallbackImage: '/resources/hero/1 (2).jpg',
+    width: 1920,
+    height: 1282,
     targetId: 'keynote-speakers',
   },
   {
     id: 'h-4',
     title: 'Issue 18 Launch',
     subtitle: 'Connecting Industry & Academia',
-    image: '/resources/hero/1 (3).jpg',
+    image: '/resources/hero/1 (3)-opt.webp',
+    thumbImage: '/resources/hero/1 (3)-thumb.webp',
+    fallbackImage: '/resources/hero/1 (3).jpg',
+    width: 1920,
+    height: 1280,
     targetId: 'interviews',
   },
   {
     id: 'h-5',
     title: 'Panel Discussion',
     subtitle: 'Voices of Industry Leaders',
-    image: '/resources/hero/1 (4).jpg',
+    image: '/resources/hero/1 (4).webp',
+    thumbImage: '/resources/hero/1 (4)-thumb.webp',
+    fallbackImage: '/resources/hero/1 (4).jpg',
+    width: 1920,
+    height: 1280,
     targetId: 'partners',
   },
 ];
@@ -79,28 +104,21 @@ export default function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const isInView = useIsInView(containerRef, { threshold: 0.05, initialInView: true });
 
-  // Auto-cycle through highlights every 5 seconds
+  // Auto-cycle through highlights every 5 seconds while in viewport
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || !isInView) return;
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % FEATURED_HIGHLIGHTS.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, isInView]);
 
   const activeItem = FEATURED_HIGHLIGHTS[activeIndex];
 
   const handleScrollTo = (targetId: string) => {
-    const id = targetId.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) {
-      if ((window as any).__lenis) {
-        (window as any).__lenis.scrollTo(el, { offset: 0, duration: 1.2 });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
+    scrollToSection(targetId, 1.2);
   };
 
   return (
@@ -115,6 +133,8 @@ export default function HeroSection() {
           id="hero-mobile-logo"
           src="/resources/Expo_Issue_22_logo.svg"
           alt="Exposition — University of Kelaniya"
+          width={1420}
+          height={307}
           className="h-7 w-auto object-contain filter drop-shadow-[0_4px_18px_rgba(232,200,150,0.4)]"
         />
       </div>
@@ -132,7 +152,18 @@ export default function HeroSection() {
           <img
             src={activeItem.image}
             alt={activeItem.title}
+            width={activeItem.width}
+            height={activeItem.height}
+            loading={activeIndex === 0 ? 'eager' : 'lazy'}
+            fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
             decoding="async"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (activeItem.fallbackImage && !target.dataset.fallbackApplied) {
+                target.dataset.fallbackApplied = '1';
+                target.src = activeItem.fallbackImage;
+              }
+            }}
             className="w-full h-full object-cover object-[center_28%] sm:object-[center_25%] filter brightness-[0.7] sm:brightness-[0.55] contrast-[1.08]"
           />
         </motion.div>
@@ -174,6 +205,8 @@ export default function HeroSection() {
                 id="hero-desktop-logo"
                 src="/resources/Expo_Issue_22_logo.svg"
                 alt="Exposition — University of Kelaniya"
+                width={1420}
+                height={307}
                 className="h-11 md:h-14 w-auto object-contain filter drop-shadow-[0_4px_20px_rgba(232,200,150,0.3)]"
               />
             </div>
@@ -236,6 +269,7 @@ export default function HeroSection() {
                   <div
                     key={activeItem.id}
                     className="hero-btn-marquee flex w-max whitespace-nowrap items-center select-none"
+                    style={{ animationPlayState: isInView ? 'running' : 'paused' }}
                   >
                     <div className="flex items-center gap-3 pr-3 shrink-0">
                       <span>Explore {activeItem.title}</span>
@@ -332,9 +366,19 @@ export default function HeroSection() {
                     }`}
                 >
                   <img
-                    src={item.image}
+                    src={item.thumbImage}
                     alt={item.title}
+                    width={160}
+                    height={160}
+                    loading="lazy"
                     decoding="async"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.dataset.fallbackApplied) {
+                        target.dataset.fallbackApplied = '1';
+                        target.src = item.fallbackImage || item.image;
+                      }
+                    }}
                     className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700"
                   />
                   {!isActive && (

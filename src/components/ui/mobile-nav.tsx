@@ -17,6 +17,7 @@ import {
   LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { scrollToSection } from '@/lib/sectionNavigation';
 
 export interface NavItem {
   id: string;
@@ -66,10 +67,12 @@ export function MobileNav({
   // Track active section and scroll state; auto-close menu on scroll
   useEffect(() => {
     let ticking = false;
+    let measureRaf: number | null = null;
 
     // Cache section bounding offsets to avoid repeated layout queries during scroll
     let sectionPositions: { id: string; top: number; height: number }[] = [];
     const measureSections = () => {
+      measureRaf = null;
       const sectionIds = items.map((item) => item.href.replace('#', ''));
       sectionPositions = sectionIds
         .map((id) => {
@@ -80,7 +83,13 @@ export function MobileNav({
         .filter(Boolean) as { id: string; top: number; height: number }[];
     };
 
-    measureSections();
+    const scheduleMeasure = () => {
+      if (measureRaf !== null) return;
+      measureRaf = window.requestAnimationFrame(() => {
+        measureSections();
+        handleScroll();
+      });
+    };
 
     const handleScroll = () => {
       if (!ticking) {
@@ -116,13 +125,17 @@ export function MobileNav({
       }
     };
 
+    scheduleMeasure();
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', measureSections, { passive: true });
-    handleScroll();
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+    window.addEventListener('expo:layout-change', scheduleMeasure);
 
     return () => {
+      if (measureRaf !== null) window.cancelAnimationFrame(measureRaf);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', measureSections);
+      window.removeEventListener('resize', scheduleMeasure);
+      window.removeEventListener('expo:layout-change', scheduleMeasure);
     };
   }, [items]);
 
@@ -156,21 +169,7 @@ export function MobileNav({
 
   const handleNavClick = (href: string) => {
     setIsExpanded(false);
-    const id = href.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) {
-      if ((window as any).__lenis) {
-        (window as any).__lenis.scrollTo(el, { offset: 0, duration: 1.2 });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    } else if (href === '#hero') {
-      if ((window as any).__lenis) {
-        (window as any).__lenis.scrollTo(0, { duration: 1.2 });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
+    scrollToSection(href, 1.2);
   };
 
   return (

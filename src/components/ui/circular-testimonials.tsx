@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { useIsInView } from "@/hooks/useIsInView";
 
 export interface Testimonial {
   quote: string;
@@ -63,9 +64,12 @@ export const CircularTestimonials = ({
   // State
   const [activeIndex, setActiveIndex] = useState(0);
   const [containerWidth, setContainerWidth] = useState(1200);
+  const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
 
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const autoplayIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const isInView = useIsInView(wrapperRef, { rootMargin: "150px 0px" });
 
   const testimonialsLength = useMemo(() => testimonials.length, [testimonials]);
   const activeTestimonial = useMemo(
@@ -73,21 +77,30 @@ export const CircularTestimonials = ({
     [activeIndex, testimonials]
   );
 
-  // Responsive gap calculation
+  // Responsive gap calculation (batched in rAF to avoid post-commit forced reflow)
   useEffect(() => {
-    function handleResize() {
+    let rafId: number | null = null;
+    function measure() {
+      rafId = null;
       if (imageContainerRef.current) {
         setContainerWidth(imageContainerRef.current.offsetWidth);
       }
     }
+    function handleResize() {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(measure);
+    }
     handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
-  // Autoplay
+  // Autoplay only while near/inside the viewport
   useEffect(() => {
-    if (autoplay) {
+    if (autoplay && isInView) {
       autoplayIntervalRef.current = setInterval(() => {
         setActiveIndex((prev) => (prev + 1) % testimonialsLength);
       }, 5000);
@@ -95,7 +108,7 @@ export const CircularTestimonials = ({
     return () => {
       if (autoplayIntervalRef.current) clearInterval(autoplayIntervalRef.current);
     };
-  }, [autoplay, testimonialsLength]);
+  }, [autoplay, isInView, testimonialsLength]);
 
   // Navigation handlers
   const handleNext = useCallback(() => {
@@ -171,7 +184,7 @@ export const CircularTestimonials = ({
   if (!activeTestimonial) return null;
 
   return (
-    <div className="w-full max-w-5xl p-0">
+    <div ref={wrapperRef} className="w-full max-w-5xl p-0">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
         {/* Images Perspective Container */}
         <div
@@ -179,21 +192,47 @@ export const CircularTestimonials = ({
           style={{ perspective: 1000 }}
           ref={imageContainerRef}
         >
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={testimonial.src + index}
-              className="absolute inset-0 w-full h-full rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.8)] border border-white/15 bg-[#1a1a1a]"
-              style={getImageStyle(index)}
-            >
-              <img
-                src={testimonial.src}
-                alt={testimonial.name}
-                className="w-full h-full object-cover object-top filter brightness-105 contrast-105 transition-transform duration-500"
-                data-index={index}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/60 via-transparent to-transparent pointer-events-none" />
-            </div>
-          ))}
+          {testimonials.map((testimonial, index) => {
+            const rawDiff = Math.abs(index - activeIndex);
+            const circularDiff = Math.min(rawDiff, testimonialsLength - rawDiff);
+            const shouldMountImg = circularDiff <= 2;
+            const initials = testimonial.name
+              .split(" ")
+              .map((p) => p[0])
+              .filter(Boolean)
+              .slice(0, 2)
+              .join("")
+              .toUpperCase();
+
+            return (
+              <div
+                key={testimonial.src + index}
+                className="absolute inset-0 w-full h-full rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.8)] border border-white/15 bg-[#1a1a1a]"
+                style={getImageStyle(index)}
+              >
+                {shouldMountImg && !failedSlides[index] ? (
+                  <img
+                    src={testimonial.src}
+                    alt={testimonial.name}
+                    width={600}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() =>
+                      setFailedSlides((prev) => ({ ...prev, [index]: true }))
+                    }
+                    className="w-full h-full object-cover object-top filter brightness-105 contrast-105 transition-transform duration-500"
+                    data-index={index}
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1c1813] to-[#0d0d0d] text-[#E8C896] font-serif text-4xl font-bold">
+                    {initials}
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/60 via-transparent to-transparent pointer-events-none" />
+              </div>
+            );
+          })}
         </div>
 
         {/* Content Side */}
