@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
 import { Marquee } from '@/components/ui/3d-testimonails';
 import ScrollReveal from '../components/ScrollReveal';
@@ -19,7 +18,8 @@ export const FEATURED_REVIEWS = [
     company: 'Bhasha / Helakuru',
     quote:
       'Building native platforms that serve millions requires deep cultural empathy combined with relentless software architecture discipline.',
-    image: '/resources/speakers/dhanika perera.png',
+    image: '/resources/speakers/dhanika perera.webp',
+    fallbackImage: '/resources/speakers/dhanika perera.png',
     socials: {
       github: 'https://github.com',
       twitter: 'https://twitter.com',
@@ -33,7 +33,8 @@ export const FEATURED_REVIEWS = [
     company: 'CodeGen International & Vega Innovations',
     quote:
       'To build world-class electric supercars and autonomous AI algorithms from South Asia, you must foster fearless engineering curiosity without borders.',
-    image: '/resources/speakers/harsha.png',
+    image: '/resources/speakers/harsha.webp',
+    fallbackImage: '/resources/speakers/harsha.png',
     socials: {
       github: 'https://github.com',
       linkedin: 'https://linkedin.com',
@@ -46,7 +47,8 @@ export const FEATURED_REVIEWS = [
     company: 'Former Managing Director, AVIVA NDB',
     quote:
       'True corporate leadership is not merely steering financial metrics; it is the mindfulness to unlock the latent creative spirit of your people.',
-    image: '/resources/speakers/deepal sooriyarachchi.png',
+    image: '/resources/speakers/deepal sooriyarachchi.webp',
+    fallbackImage: '/resources/speakers/deepal sooriyarachchi.png',
     socials: {
       twitter: 'https://twitter.com',
       linkedin: 'https://linkedin.com',
@@ -59,7 +61,8 @@ export const FEATURED_REVIEWS = [
     company: 'Former Managing Director, MAS Holdings',
     quote:
       'Winning in the global market demands an uncompromising championship mindset, relentless discipline, and championing homegrown talent.',
-    image: '/resources/speakers/dian gomez.png',
+    image: '/resources/speakers/dian gomez.webp',
+    fallbackImage: '/resources/speakers/dian gomez.png',
     socials: {
       twitter: 'https://twitter.com',
       linkedin: 'https://linkedin.com',
@@ -72,7 +75,8 @@ export const FEATURED_REVIEWS = [
     company: 'N-able',
     quote:
       'Digital transformation begins with unlearning obsolete habits and empowering engineers to challenge architectural status quos fearlessly.',
-    image: '/resources/speakers/peterdealmeida.png',
+    image: '/resources/speakers/peterdealmeida.webp',
+    fallbackImage: '/resources/speakers/peterdealmeida.png',
     socials: {
       github: 'https://github.com',
       linkedin: 'https://linkedin.com',
@@ -85,7 +89,8 @@ export const FEATURED_REVIEWS = [
     company: 'Creative Software',
     quote:
       'Scaling international engineering teams across continents hinges on trust, radical engineering transparency, and continuous technological upskilling.',
-    image: '/resources/speakers/upendra pieris.png',
+    image: '/resources/speakers/upendra pieris.webp',
+    fallbackImage: '/resources/speakers/upendra pieris.png',
     socials: {
       github: 'https://github.com',
       linkedin: 'https://linkedin.com',
@@ -98,7 +103,8 @@ export const FEATURED_REVIEWS = [
     company: 'Educator & Global Tech Speaker',
     quote:
       'Data democracy and universal access in the digital age was an exceptional forum. Our discussion highlighted crucial topics around data democratization and competitive advantage for organizations navigating the modern digital frontier.',
-    image: '/resources/speakers/asela.jpg',
+    image: '/resources/speakers/asela.webp',
+    fallbackImage: '/resources/speakers/asela.jpg',
     socials: {
       github: 'https://github.com',
       twitter: 'https://twitter.com',
@@ -112,7 +118,8 @@ export const FEATURED_REVIEWS = [
     company: 'University of Peradeniya',
     quote:
       'The industrial forum was well-curated with engaging panels tackling enterprise milestones with exceptional technical depth and realistic industrial transformation.',
-    image: '/resources/speakers/ananda handunge.png',
+    image: '/resources/speakers/ananda handunge.webp',
+    fallbackImage: '/resources/speakers/ananda handunge.png',
     socials: {
       github: 'https://github.com',
       linkedin: 'https://linkedin.com',
@@ -125,7 +132,8 @@ export const FEATURED_REVIEWS = [
     company: 'EdTech Pioneer & Digital Publisher',
     quote:
       'The festive atmosphere and adept use of cutting-edge technology were commendable, managing delivery standards beautifully across all interactive streams.',
-    image: '/resources/speakers/kanchana.png',
+    image: '/resources/speakers/kanchana.webp',
+    fallbackImage: '/resources/speakers/kanchana.png',
     socials: {
       twitter: 'https://twitter.com',
       linkedin: 'https://linkedin.com',
@@ -138,7 +146,8 @@ export const REVIEWS_DATA = [
     name: 'Mr. Asela Waidyalankara',
     username: '@asela_cyber',
     body: 'Data democracy and universal access in the digital age was an exceptional forum addressing industrial milestones realistically.',
-    img: '/resources/speakers/asela.jpg',
+    img: '/resources/speakers/asela-avatar.webp',
+    fallbackImg: '/resources/speakers/asela.jpg',
     country: '🇱🇰 Sri Lanka',
     tagline: 'Cyber Security & AI Policy Leader',
   },
@@ -146,7 +155,8 @@ export const REVIEWS_DATA = [
     name: 'Mr. Deepal Sooriyarachchi',
     username: '@deepal_coach',
     body: 'Being part of Exposition was truly a privilege. The meticulous planning and execution left a profound professional impression.',
-    img: '/resources/speakers/deepal sooriyarachchi.png',
+    img: '/resources/speakers/deepal sooriyarachchi-avatar.webp',
+    fallbackImg: '/resources/speakers/deepal sooriyarachchi.png',
     country: '🇱🇰 Sri Lanka',
     tagline: 'Former Managing Director, AVIVA NDB',
   },
@@ -154,7 +164,8 @@ export const REVIEWS_DATA = [
     name: 'Prof. Roshan G. Ragel',
     username: '@prof_ragel',
     body: 'The industrial forum was well-curated with engaging panels tackling enterprise milestones with exceptional technical depth.',
-    img: '/resources/speakers/ananda handunge.png',
+    img: '/resources/speakers/ananda handunge-avatar.webp',
+    fallbackImg: '/resources/speakers/ananda handunge.png',
     country: '🇱🇰 Sri Lanka',
     tagline: 'CEO, LEARN / University of Peradeniya',
   },
@@ -162,7 +173,8 @@ export const REVIEWS_DATA = [
     name: 'Mr. Thushara Rathnaweera',
     username: '@thushara_mx',
     body: 'Organized with stellar professional standards, showcasing profound technical acumen and operational coordination.',
-    img: '/resources/speakers/peterdealmeida.png',
+    img: '/resources/speakers/peterdealmeida-avatar.webp',
+    fallbackImg: '/resources/speakers/peterdealmeida.png',
     country: '🇰🇷 Samsung',
     tagline: 'Deputy General Manager, Samsung Electronics',
   },
@@ -170,7 +182,8 @@ export const REVIEWS_DATA = [
     name: 'Mr. Kosala Weerasena',
     username: '@kosala_telecom',
     body: 'Deeply impressed with the talents and digital capabilities exhibited during the event execution pipelines and corporate tracks.',
-    img: '/resources/speakers/dhanika perera.png',
+    img: '/resources/speakers/dhanika perera-avatar.webp',
+    fallbackImg: '/resources/speakers/dhanika perera.png',
     country: '🇱🇰 Sri Lanka',
     tagline: 'Chartered Telecom Engineer',
   },
@@ -178,7 +191,8 @@ export const REVIEWS_DATA = [
     name: 'Mrs. Kanchana Priyakantha',
     username: '@kanchana_kbooks',
     body: 'The festive atmosphere and adept use of cutting-edge technology were commendable, managing delivery standards beautifully.',
-    img: '/resources/speakers/kanchana.png',
+    img: '/resources/speakers/kanchana-avatar.webp',
+    fallbackImg: '/resources/speakers/kanchana.png',
     country: '🇱🇰 Sri Lanka',
     tagline: 'Co-Founder & CEO, KReader / KBooks',
   },
@@ -186,7 +200,8 @@ export const REVIEWS_DATA = [
     name: 'Dian Gomes',
     username: '@dian_gomes',
     body: 'A powerhouse of energy and innovation. Exposition sets the benchmark for technological thought leadership.',
-    img: '/resources/speakers/dian gomez.png',
+    img: '/resources/speakers/dian gomez-avatar.webp',
+    fallbackImg: '/resources/speakers/dian gomez.png',
     country: '🇱🇰 Sri Lanka',
     tagline: 'Former Managing Director, MAS Holdings',
   },
@@ -194,7 +209,8 @@ export const REVIEWS_DATA = [
     name: 'Sushena Ranatunga',
     username: '@sushena_tech',
     body: 'Inspiring to witness young engineering talent pushing boundaries in spatial computing, AI, and distributed software systems.',
-    img: '/resources/speakers/upendra pieris.png',
+    img: '/resources/speakers/upendra pieris-avatar.webp',
+    fallbackImg: '/resources/speakers/upendra pieris.png',
     country: '🇳🇴 Nordic Tech',
     tagline: 'Director & Co-Founder, Creative Software',
   },
@@ -202,28 +218,60 @@ export const REVIEWS_DATA = [
     name: 'Dhanika Perera',
     username: '@dhanika_p',
     body: 'Disrupting ecosystems through digital engineering platforms and empowering millions with accessible native tech products.',
-    img: '/resources/speakers/dhanika perera.png',
+    img: '/resources/speakers/dhanika perera-avatar.webp',
+    fallbackImg: '/resources/speakers/dhanika perera.png',
     country: '🇱🇰 Bhasha',
     tagline: 'Founder & CEO, Bhasha / Helakuru',
   },
 ];
 
+function getInitials(fullName: string) {
+  const cleaned = fullName.replace(/^(Mr\.|Ms\.|Mrs\.|Dr\.|Prof\.)\s*/i, '').trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  return (parts[0] || fullName).substring(0, 2).toUpperCase();
+}
+
 function ReviewCard({
   img,
+  fallbackImg,
   name,
   username,
   country,
   tagline,
   body,
 }: (typeof REVIEWS_DATA)[number]) {
+  const [src, setSrc] = useState(img);
+  const [failed, setFailed] = useState(false);
+
   return (
     <Card className="w-[220px] sm:w-[245px] rounded-xl border border-white/10 bg-[#151515]/95 shadow-md hover:border-[#B8894F]/35 transition-all duration-200">
       <CardContent className="p-3.5 flex flex-col justify-between h-full space-y-2">
         <div className="flex items-center gap-2.5">
-          <Avatar className="size-9 border border-white/20 shadow-md shrink-0">
-            <AvatarImage src={img} alt={name} className="object-cover object-top" />
-            <AvatarFallback>{name.substring(0, 2).toUpperCase()}</AvatarFallback>
-          </Avatar>
+          <div className="relative flex size-9 shrink-0 overflow-hidden rounded-full border border-white/20 shadow-md bg-[#1f1b16] items-center justify-center">
+            {!failed ? (
+              <img
+                src={src}
+                alt={name}
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
+                onError={() => {
+                  if (src !== fallbackImg) {
+                    setSrc(fallbackImg);
+                  } else {
+                    setFailed(true);
+                  }
+                }}
+                className="aspect-square h-full w-full object-cover object-top"
+              />
+            ) : (
+              <span className="text-[0.65rem] font-bold text-[#E8C896] select-none">
+                {getInitials(name)}
+              </span>
+            )}
+          </div>
           <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-1">
               <span className="text-xs font-bold text-white truncate">{name}</span>
@@ -256,8 +304,15 @@ function ReviewCard({
 
 export default function ReviewsSection() {
   const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [spotlightSrc, setSpotlightSrc] = useState(FEATURED_REVIEWS[0].image);
+  const [spotlightFailed, setSpotlightFailed] = useState(false);
 
   const activeFeatured = FEATURED_REVIEWS[featuredIndex];
+
+  useEffect(() => {
+    setSpotlightSrc(activeFeatured.image);
+    setSpotlightFailed(false);
+  }, [activeFeatured]);
 
   const statsRef = useBatchReveal<HTMLDivElement>({
     selector: '.stat-counter-batch',
@@ -374,26 +429,29 @@ export default function ReviewsSection() {
               className="relative flex flex-col md:flex-row items-center justify-center w-full"
             >
               {/* Left Side: Scaled Portrait Image */}
-              <div className="w-[240px] sm:w-[280px] md:w-[320px] aspect-square rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.9)] border border-white/15 shrink-0 bg-[#1a1a1a]">
-                <img
-                  src={activeFeatured.image}
-                  alt={activeFeatured.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-top filter brightness-105 contrast-105"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (target.src.endsWith('.jpeg')) {
-                      target.src = target.src.replace(/\.jpeg$/, '.jpg');
-                    } else if (target.src.endsWith('.jpg')) {
-                      target.src = target.src.replace(/\.jpg$/, '.jpeg');
-                    } else if (target.src.endsWith('.png')) {
-                      target.src = target.src.replace(/\.png$/, '.jpg');
-                    } else {
-                      target.style.display = 'none';
-                    }
-                  }}
-                />
+              <div className="w-[240px] sm:w-[280px] md:w-[320px] aspect-square rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.9)] border border-white/15 shrink-0 bg-[#1a1a1a] flex items-center justify-center">
+                {!spotlightFailed ? (
+                  <img
+                    src={spotlightSrc}
+                    alt={activeFeatured.name}
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top filter brightness-105 contrast-105"
+                    onError={() => {
+                      if (spotlightSrc !== activeFeatured.fallbackImage) {
+                        setSpotlightSrc(activeFeatured.fallbackImage);
+                      } else {
+                        setSpotlightFailed(true);
+                      }
+                    }}
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1c1813] to-[#0d0d0d] text-[#E8C896] font-serif text-5xl font-bold select-none">
+                    {getInitials(activeFeatured.name)}
+                  </div>
+                )}
               </div>
 
               {/* Right Side: Content Card with Large Quote Styling */}

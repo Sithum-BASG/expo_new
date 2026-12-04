@@ -23,6 +23,9 @@ export type PhaseItem = {
   subtitle: string;
   description: string;
   image: string;
+  fallbackImage: string;
+  imageWidth: number;
+  imageHeight: number;
   icon: any;
   deliverables: string[];
 
@@ -37,7 +40,10 @@ export const PROCESS_PHASES: PhaseItem[] = [
     subtitle: "Leadership Insights and Industry Conversations",
     description:
       "Voices of Vision is the official Exposition podcast series produced by the Department of Industrial Management at the University of Kelaniya. It features conversations with industry leaders, founders, and professionals on technology, entrepreneurship, and career growth. Episodes from previous recordings are currently being published, and new episodes recorded for Issue 22 will be released throughout 2027.",
-    image: "/podcast-banner.png",
+    image: "/podcast-banner-opt.webp",
+    fallbackImage: "/podcast-banner.png",
+    imageWidth: 840,
+    imageHeight: 399,
     icon: Radio,
     deliverables: ["Executive Interviews", "Ongoing Episode Releases", "Issue 22 Episodes in 2027"],
   },
@@ -48,7 +54,10 @@ export const PROCESS_PHASES: PhaseItem[] = [
     subtitle: "Innovation Network & Hackathons",
     description:
       "A live digital platform aggregating university-level tech events across Sri Lanka including hackathons, robotics competitions, and innovation challenges.",
-    image: "/resources/magazine/Edify.png",
+    image: "/resources/magazine/Edify.webp",
+    fallbackImage: "/resources/magazine/Edify.png",
+    imageWidth: 800,
+    imageHeight: 450,
     icon: Globe,
     deliverables: ["Hackathons", "Robotics Competitions", "Innovation Challenges"],
     isComingSoon: true,
@@ -60,7 +69,10 @@ export const PROCESS_PHASES: PhaseItem[] = [
     subtitle: "14 January 2027 thought leadership event",
     description:
       "Scheduled for 14 January 2027, the Industrial Forum is a thought leadership event bringing together industry experts, academics, and students. The forum focuses on insightful conversations and real perspectives that equip the next generation of graduates for an evolving future.",
-    image: "/resources/magazine/forum.png",
+    image: "/resources/magazine/forum.webp",
+    fallbackImage: "/resources/magazine/forum.png",
+    imageWidth: 800,
+    imageHeight: 450,
     icon: Users,
     deliverables: ["14 January 2027", "Expert Dialogue", "Industry Perspectives"],
   },
@@ -71,7 +83,10 @@ export const PROCESS_PHASES: PhaseItem[] = [
     subtitle: "11 January 2027 recruitment event",
     description:
       "The Exposition Career Fair is scheduled for 11 January 2027 at the University of Kelaniya. This event connects undergraduates and fresh graduates with career opportunities across diverse fields. Planned offerings include walk-in interviews and direct networking with leading multinational companies looking to recruit university talent.",
-    image: "/resources/career-fair-interviews.jpg",
+    image: "/resources/career-fair-interviews.webp",
+    fallbackImage: "/resources/career-fair-interviews.jpg",
+    imageWidth: 800,
+    imageHeight: 533,
     icon: Briefcase,
     deliverables: ["Walk-in Interviews", "Multinational Companies", "11 January 2027"],
   },
@@ -82,7 +97,10 @@ export const PROCESS_PHASES: PhaseItem[] = [
     subtitle: "First University Business Publication",
     description:
       "Exposition Magazine is the pioneer university business magazine in Sri Lanka, bridging the worlds of information technology and management for over two decades. Produced by the Department of Industrial Management at the University of Kelaniya, Issue 22 is currently in active development to deliver student research and industry thought leadership.",
-    image: "/resources/magazine-issue-21-event.jpg",
+    image: "/resources/magazine-issue-21-event.webp",
+    fallbackImage: "/resources/magazine-issue-21-event.jpg",
+    imageWidth: 800,
+    imageHeight: 533,
     icon: BookOpen,
     deliverables: ["First Business Magazine", "Issue 22 in Development", "IT and Management"],
   },
@@ -93,7 +111,10 @@ export const PROCESS_PHASES: PhaseItem[] = [
     subtitle: "Official Issue 22 Unveiling",
     description:
       "The closing event of Industrial Week and the official launch of Exposition Issue 22.",
-    image: "/resources/magazine-launch.jpg",
+    image: "/resources/magazine-launch.webp",
+    fallbackImage: "/resources/magazine-launch.jpg",
+    imageWidth: 800,
+    imageHeight: 533,
     icon: Zap,
     deliverables: ["Issue 22 Launch", "Closing Ceremony", "Grand Unveiling"],
   },
@@ -192,10 +213,19 @@ function ProcessCardItem({
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                 <div className="relative size-7 sm:size-10 rounded-full border-2 border-red-600 p-0.5 overflow-hidden shrink-0 bg-neutral-900">
                   <img
-                    src="/podcast-logo-v3.png"
+                    src="/podcast-logo-v3.webp"
                     alt="Voices of Vision Podcast Logo — Exposition, University of Kelaniya"
+                    width={120}
+                    height={120}
                     loading="lazy"
                     decoding="async"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.dataset.fallbackApplied) {
+                        target.dataset.fallbackApplied = '1';
+                        target.src = '/podcast-logo-v3.png';
+                      }
+                    }}
                     className="w-full h-full object-cover rounded-full"
                   />
                 </div>
@@ -240,10 +270,13 @@ function ProcessCardItem({
                 <img
                   src={phase.image}
                   alt={`${phase.title} — Exposition Initiative, University of Kelaniya`}
+                  width={phase.imageWidth}
+                  height={phase.imageHeight}
                   onError={(e) => {
                     const target = e.currentTarget;
-                    if (target.src.endsWith('.webp')) {
-                      target.src = target.src.replace(/\.webp$/, '.png');
+                    if (!target.dataset.fallbackApplied) {
+                      target.dataset.fallbackApplied = '1';
+                      target.src = phase.fallbackImage;
                     }
                   }}
                   className={`w-full h-full rounded-full sm:rounded-none ${

@@ -44,6 +44,7 @@ export function VerticalPartnerCard({
 }: {
   partner: Partner;
 }) {
+  const [imgSrc, setImgSrc] = useState(partner.image);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
 
@@ -69,12 +70,20 @@ export function VerticalPartnerCard({
           </span>
         ) : (
           <img
-            src={partner.image}
+            src={imgSrc}
             alt={`${partner.name} — Partner of Exposition, University of Kelaniya`}
+            width={partner.width}
+            height={partner.height}
             loading="lazy"
             decoding="async"
             onLoad={() => setImageLoaded(true)}
-            onError={() => setImageError(true)}
+            onError={() => {
+              if (imgSrc !== partner.fallbackImage) {
+                setImgSrc(partner.fallbackImage);
+              } else {
+                setImageError(true);
+              }
+            }}
             className={`max-w-full max-h-full object-contain filter contrast-105 transition-all duration-300 group-hover:scale-105 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
@@ -114,6 +123,7 @@ export function LegacyPartnerCard({
 }: {
   partner: Partner;
 }) {
+  const [imgSrc, setImgSrc] = useState(partner.image);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
 
@@ -133,12 +143,20 @@ export function LegacyPartnerCard({
           </span>
         ) : (
           <img
-            src={partner.image}
+            src={imgSrc}
             alt={`${partner.name} — Partner of Exposition, University of Kelaniya`}
+            width={partner.width}
+            height={partner.height}
             loading="lazy"
             decoding="async"
             onLoad={() => setImageLoaded(true)}
-            onError={() => setImageError(true)}
+            onError={() => {
+              if (imgSrc !== partner.fallbackImage) {
+                setImgSrc(partner.fallbackImage);
+              } else {
+                setImageError(true);
+              }
+            }}
             className={`max-w-full max-h-full object-contain filter contrast-105 transition-all duration-300 group-hover:scale-105 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}

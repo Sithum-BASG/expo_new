@@ -260,11 +260,20 @@ export default function FooterSection({
           >
             <span>Explore Partnership Opportunities</span>
             <img
-              src="/handshake.png"
+              src="/handshake.webp"
               alt=""
               aria-hidden="true"
+              width={96}
+              height={96}
               loading="lazy"
               decoding="async"
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (!target.dataset.fallbackApplied) {
+                  target.dataset.fallbackApplied = '1';
+                  target.src = '/handshake.png';
+                }
+              }}
               className="size-6 sm:size-7 md:size-8 object-contain transition-transform duration-200 group-hover:scale-115 select-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
               draggable={false}
             />
@@ -286,10 +295,19 @@ export default function FooterSection({
           >
             <div className="flex items-center justify-start">
               <img
-                src="/ExpoLogo.png"
+                src="/ExpoLogo.webp"
                 alt="Exposition — University-Industry Engagement Platform, University of Kelaniya"
+                width={359}
+                height={81}
                 loading="lazy"
                 decoding="async"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallbackApplied) {
+                    target.dataset.fallbackApplied = '1';
+                    target.src = '/ExpoLogo.png';
+                  }
+                }}
                 className="h-auto w-[220px] sm:w-[280px] md:w-[320px] lg:w-[350px] select-none drop-shadow-[0_0_25px_rgba(184,137,79,0.25)]"
                 draggable={false}
               />

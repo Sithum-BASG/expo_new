@@ -218,6 +218,8 @@ function SpeakerLandscapeCard({ speaker }: { speaker: KeynoteSpeaker }) {
         <img
           src={speaker.image}
           alt={`${speaker.name} — Keynote Speaker, Exposition, University of Kelaniya`}
+          width={600}
+          height={800}
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover object-top filter brightness-110 contrast-110"

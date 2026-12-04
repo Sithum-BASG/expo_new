@@ -20,28 +20,28 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Token of Appreciation',
     subtitle: 'Issue 19 Ceremony',
     description: 'Distinguished guests exchanging tokens of appreciation during the Exposition Issue 19 launch ceremony.',
-    src: '/resources/gallery/ (1).webp',
+    src: '/resources/gallery/ (1)-opt.webp',
   },
   {
     id: 'magazine-presentation',
     title: 'Magazine Presentation',
     subtitle: 'Guest of Honour',
     description: 'The guest of honour receiving the latest edition of the Exposition magazine on stage.',
-    src: '/resources/gallery/ (2).webp',
+    src: '/resources/gallery/ (2)-opt.webp',
   },
   {
     id: 'audience-interaction',
     title: 'Audience Interaction',
     subtitle: 'Connecting Leaders',
     description: 'A keynote guest greeting audience members, bridging the gap between industry leaders and students.',
-    src: '/resources/gallery/ (3).webp',
+    src: '/resources/gallery/ (3)-opt.webp',
   },
   {
     id: 'panelist-welcome',
     title: 'Panelist Welcome',
     subtitle: 'Industry Dialogue',
     description: 'Panelists greeting each other on stage ahead of an engaging industry dialogue session.',
-    src: '/resources/gallery/ (4).webp',
+    src: '/resources/gallery/ (4)-opt.webp',
   },
   {
     id: 'keynote-speech',
@@ -55,7 +55,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Open Forum',
     subtitle: 'Audience Q&A Session',
     description: 'A senior guest engaging with the audience during an open forum Q&A, with students and faculty in attendance.',
-    src: '/resources/gallery/ (6).webp',
+    src: '/resources/gallery/ (6)-opt.webp',
   },
   {
     id: 'issue-in-hand',
@@ -99,8 +99,17 @@ function TorchlightGalleryTile({
       <img
         src={src}
         alt={alt}
+        width={1200}
+        height={900}
         loading="lazy"
         decoding="async"
+        onError={(e) => {
+          const target = e.currentTarget;
+          if (!target.dataset.fallbackApplied && src.endsWith('-opt.webp')) {
+            target.dataset.fallbackApplied = '1';
+            target.src = src.replace(/-opt\.webp$/, '.webp');
+          }
+        }}
         className="w-full h-full object-cover filter grayscale contrast-125 brightness-90 group-hover:grayscale-0 group-hover:contrast-105 group-hover:brightness-105 transition-all duration-500 group-hover:scale-105"
       />
 

@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 
-const LOGO_SRC = '/ExpoLogo.png';
+const LOGO_SRC = '/ExpoLogo.webp';
+const LOGO_FALLBACK = '/ExpoLogo.png';
 
 export default function BackgroundFaceParallax() {
   const { scrollYProgress } = useScroll();
@@ -30,6 +31,17 @@ export default function BackgroundFaceParallax() {
         <img
           src={LOGO_SRC}
           alt="Exposition Ambient Background"
+          width={359}
+          height={81}
+          loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            const target = e.currentTarget;
+            if (!target.dataset.fallbackApplied) {
+              target.dataset.fallbackApplied = '1';
+              target.src = LOGO_FALLBACK;
+            }
+          }}
           className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_0_30px_rgba(184,137,79,0.2)]"
           draggable={false}
         />

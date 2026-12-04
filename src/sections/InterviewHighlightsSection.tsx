@@ -33,7 +33,7 @@ export const INTERVIEWEE_DATA: InterviewItem[] = [
     company: "",
     quote: "Urban innovator focused on sustainable development and...",
     handle: "@nadeeshachandrasena",
-    image: "/resources/interview/nadeesha.webp"
+    image: "/resources/interview/nadeesha-opt.webp"
   },
   {
     id: "sandra-wanduragala",
@@ -270,6 +270,10 @@ const SpeakerImage = ({
   }, [src]);
 
   const handleImgError = () => {
+    if (currentSrc.endsWith('-opt.webp')) {
+      setCurrentSrc(currentSrc.replace(/-opt\.webp$/, '.webp'));
+      return;
+    }
     if (currentSrc.endsWith('.webp')) {
       setCurrentSrc(currentSrc.replace(/\.webp$/, '.png'));
       return;
@@ -301,6 +305,8 @@ const SpeakerImage = ({
     <img
       src={currentSrc}
       alt={alt}
+      width={540}
+      height={540}
       loading="lazy"
       decoding="async"
       onError={handleImgError}

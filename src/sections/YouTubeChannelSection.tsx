@@ -100,8 +100,19 @@ export default function YouTubeChannelSection() {
                   className="relative size-10 sm:size-11 rounded-full overflow-hidden shrink-0 border border-white/15 hover:opacity-90 transition-opacity"
                 >
                   <img
-                    src="/podcast-logo-v3.png"
+                    src="/podcast-logo-v3.webp"
                     alt="Voices of Vision Podcast — Exposition, University of Kelaniya"
+                    width={120}
+                    height={120}
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.dataset.fallbackApplied) {
+                        target.dataset.fallbackApplied = '1';
+                        target.src = '/podcast-logo-v3.png';
+                      }
+                    }}
                     className="w-full h-full object-cover"
                   />
                 </a>
@@ -173,6 +184,8 @@ export default function YouTubeChannelSection() {
                     <img
                       src={thumbnail}
                       alt={video.title}
+                      width={480}
+                      height={360}
                       loading="lazy"
                       decoding="async"
                       className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${
@@ -191,9 +204,20 @@ export default function YouTubeChannelSection() {
                     {/* Round Channel Avatar */}
                     <div className="size-8 rounded-full overflow-hidden shrink-0 border border-white/15 bg-neutral-900 mt-0.5">
                       <img
-                        src="/podcast-logo-v3.png"
+                        src="/podcast-logo-v3.webp"
                         alt=""
                         aria-hidden="true"
+                        width={120}
+                        height={120}
+                        loading="lazy"
+                        decoding="async"
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          if (!target.dataset.fallbackApplied) {
+                            target.dataset.fallbackApplied = '1';
+                            target.src = '/podcast-logo-v3.png';
+                          }
+                        }}
                         className="w-full h-full object-cover"
                       />
                     </div>

@@ -68,16 +68,13 @@ const TeamMemberCard = React.forwardRef<HTMLDivElement, TeamMemberCardProps>(
     }, [photoUrl]);
 
     const handleImageError = () => {
+      if (imgSrc.endsWith('-opt.webp')) {
+        setImgSrc(imgSrc.replace(/-opt\.webp$/, '.webp'));
+        return;
+      }
       if (imgSrc.endsWith('.webp')) {
         setImgSrc(imgSrc.replace(/\.webp$/, '.png'));
         return;
-      }
-      if (imgSrc.includes('New folder (2)')) {
-        const filename = imgSrc.split('/').pop()?.toLowerCase();
-        if (filename) {
-          setImgSrc(`/resources/team/members/${filename}`);
-          return;
-        }
       }
       setHasError(true);
     };
@@ -110,6 +107,8 @@ const TeamMemberCard = React.forwardRef<HTMLDivElement, TeamMemberCardProps>(
             <img
               src={imgSrc}
               alt={name}
+              width={580}
+              height={725}
               loading="lazy"
               decoding="async"
               onError={handleImageError}

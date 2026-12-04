@@ -63,6 +63,7 @@ export const CircularTestimonials = ({
   // State
   const [activeIndex, setActiveIndex] = useState(0);
   const [containerWidth, setContainerWidth] = useState(1200);
+  const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
 
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const autoplayIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -179,21 +180,47 @@ export const CircularTestimonials = ({
           style={{ perspective: 1000 }}
           ref={imageContainerRef}
         >
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={testimonial.src + index}
-              className="absolute inset-0 w-full h-full rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.8)] border border-white/15 bg-[#1a1a1a]"
-              style={getImageStyle(index)}
-            >
-              <img
-                src={testimonial.src}
-                alt={testimonial.name}
-                className="w-full h-full object-cover object-top filter brightness-105 contrast-105 transition-transform duration-500"
-                data-index={index}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/60 via-transparent to-transparent pointer-events-none" />
-            </div>
-          ))}
+          {testimonials.map((testimonial, index) => {
+            const rawDiff = Math.abs(index - activeIndex);
+            const circularDiff = Math.min(rawDiff, testimonialsLength - rawDiff);
+            const shouldMountImg = circularDiff <= 2;
+            const initials = testimonial.name
+              .split(" ")
+              .map((p) => p[0])
+              .filter(Boolean)
+              .slice(0, 2)
+              .join("")
+              .toUpperCase();
+
+            return (
+              <div
+                key={testimonial.src + index}
+                className="absolute inset-0 w-full h-full rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.8)] border border-white/15 bg-[#1a1a1a]"
+                style={getImageStyle(index)}
+              >
+                {shouldMountImg && !failedSlides[index] ? (
+                  <img
+                    src={testimonial.src}
+                    alt={testimonial.name}
+                    width={600}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() =>
+                      setFailedSlides((prev) => ({ ...prev, [index]: true }))
+                    }
+                    className="w-full h-full object-cover object-top filter brightness-105 contrast-105 transition-transform duration-500"
+                    data-index={index}
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1c1813] to-[#0d0d0d] text-[#E8C896] font-serif text-4xl font-bold">
+                    {initials}
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/60 via-transparent to-transparent pointer-events-none" />
+              </div>
+            );
+          })}
         </div>
 
         {/* Content Side */}
