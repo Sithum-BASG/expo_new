@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Clock, Bell, Eye, CheckCircle2 } from 'lucide-react';
+import { ExternalLink, Clock, Bell, Eye, CheckCircle2, Play } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import { ShinyButton } from '../components/ui/shiny-button';
 import {
@@ -12,6 +12,7 @@ import {
 export default function YouTubeChannelSection() {
   const [videos, setVideos] = useState<YouTubeVideo[]>(STATIC_YOUTUBE_VIDEOS);
   const [selectedVideo, setSelectedVideo] = useState<YouTubeVideo>(STATIC_YOUTUBE_VIDEOS[0]);
+  const [isPlayerLoaded, setIsPlayerLoaded] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -64,22 +65,56 @@ export default function YouTubeChannelSection() {
       <div className="max-w-5xl mx-auto flex flex-col items-center gap-8 relative z-10 w-full">
         {/* ================= 1. CENTERED MAIN FEATURED VIDEO PLAYER ================= */}
         <ScrollReveal delay={0.1} className="w-full flex flex-col items-center gap-5">
-          {/* Responsive 16:9 Video Player Container (Centered) */}
+          {/* Responsive 16:9 Video Player Container (Centered, Click-to-Load Facade) */}
           <div className="relative w-full aspect-video max-w-4xl rounded-2xl overflow-hidden bg-[#121110] border border-[#c9a25f]/25 shadow-[0_25px_60px_rgba(0,0,0,0.9)] group">
-            <AnimatePresence mode="wait">
-              <motion.iframe
-                key={selectedVideo.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                src={`https://www.youtube.com/embed/${selectedVideo.id}?autoplay=0&rel=0`}
-                title={selectedVideo.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </AnimatePresence>
+            {isPlayerLoaded ? (
+              <AnimatePresence mode="wait">
+                <motion.iframe
+                  key={selectedVideo.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  src={`https://www.youtube.com/embed/${selectedVideo.id}?autoplay=1&rel=0`}
+                  title={selectedVideo.title}
+                  className="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </AnimatePresence>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsPlayerLoaded(true)}
+                aria-label={`Play ${selectedVideo.title}`}
+                className="relative w-full h-full block cursor-pointer focus:outline-none group/play"
+              >
+                <img
+                  src={
+                    selectedVideo.thumbnailUrl ||
+                    `https://img.youtube.com/vi/${selectedVideo.id}/hqdefault.jpg`
+                  }
+                  alt={selectedVideo.title}
+                  width={480}
+                  height={360}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover/play:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/30 group-hover/play:bg-black/35 transition-colors" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                  <span className="size-16 sm:size-20 rounded-full bg-red-600/95 group-hover/play:bg-red-600 group-hover/play:scale-110 transition-all duration-300 flex items-center justify-center shadow-[0_0_35px_rgba(220,38,38,0.65)] border border-white/25">
+                    <Play className="size-7 sm:size-8 text-white fill-white ml-1" />
+                  </span>
+                  <span className="px-3.5 py-1 rounded-full bg-black/75 border border-[#E8C896]/40 text-[#E8C896] text-[11px] sm:text-xs font-mono uppercase tracking-widest">
+                    Click to Play
+                  </span>
+                </div>
+                <div className="absolute bottom-3 right-3 bg-black/85 text-white text-xs font-medium px-2 py-0.5 rounded border border-white/15">
+                  {selectedVideo.duration}
+                </div>
+              </button>
+            )}
           </div>
 
           {/* Under-Player Title & Channel/Stats Bar */}

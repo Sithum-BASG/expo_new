@@ -1,10 +1,8 @@
-import { useState, useMemo } from 'react';
-import Lightbox from 'yet-another-react-lightbox';
-import Captions from 'yet-another-react-lightbox/plugins/captions';
-import 'yet-another-react-lightbox/styles.css';
-import 'yet-another-react-lightbox/plugins/captions.css';
+import { lazy, Suspense, useState, useMemo } from 'react';
 import ScrollReveal from '../components/ScrollReveal';
 import { useBatchReveal } from '../hooks/useBatchReveal';
+
+const GalleryLightbox = lazy(() => import('../components/GalleryLightbox'));
 
 export type GalleryItem = {
   id: string;
@@ -321,29 +319,23 @@ export default function GallerySection() {
 
       </div>
 
-      {/* Lightbox Component */}
-      <Lightbox
-        open={lightboxIndex >= 0}
-        close={() => setLightboxIndex(-1)}
-        index={Math.max(0, lightboxIndex)}
-        slides={slides}
-        plugins={[Captions]}
-        captions={{ descriptionTextAlign: 'start', descriptionMaxLines: 6 }}
-        controller={{ closeOnBackdropClick: true }}
-        styles={{
-          container: { backgroundColor: 'rgba(12, 12, 12, 0.95)' },
-          captionsTitle: {
-            color: '#E8C896',
-            fontFamily: 'Kanit, sans-serif',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-          },
-          captionsDescription: {
-            color: '#D8D8D8',
-            fontFamily: 'Kanit, sans-serif',
-          },
-        }}
-      />
+      {/* Lightbox Component (lazy-loaded only when opened) */}
+      {lightboxIndex >= 0 && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center text-[#E8C896] font-mono text-xs uppercase tracking-widest">
+              Loading Gallery...
+            </div>
+          }
+        >
+          <GalleryLightbox
+            open={lightboxIndex >= 0}
+            close={() => setLightboxIndex(-1)}
+            index={Math.max(0, lightboxIndex)}
+            slides={slides}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

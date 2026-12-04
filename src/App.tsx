@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap } from 'gsap';
@@ -25,7 +25,7 @@ import TeamSection from './sections/TeamSection';
 import YouTubeChannelSection from './sections/YouTubeChannelSection';
 import TimelineSection from './sections/TimelineSection';
 
-import MagazineReaderPage from './pages/MagazineReaderPage';
+const MagazineReaderPage = lazy(() => import('./pages/MagazineReaderPage'));
 import SiteLoadingScreen from './components/SiteLoadingScreen';
 
 declare global {
@@ -123,7 +123,20 @@ export default function App() {
 
 
   if (currentPath.startsWith('/magazine-reader')) {
-    return <MagazineReaderPage />;
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen w-full bg-[#0C0C0C] flex flex-col items-center justify-center gap-4 text-[#E8C896] px-6 text-center">
+            <div className="size-10 rounded-full border-2 border-[#E8C896]/30 border-t-[#E8C896] animate-spin" />
+            <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em]">
+              Loading Magazine Reader...
+            </p>
+          </div>
+        }
+      >
+        <MagazineReaderPage />
+      </Suspense>
+    );
   }
 
   return (
