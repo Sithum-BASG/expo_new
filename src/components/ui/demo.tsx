@@ -11,6 +11,7 @@ import {
   Bell,
 } from "lucide-react"
 import Loader from "@/components/ui/loader-15"
+import { CAREER_FAIR_REGISTRATION_URL } from "@/data/links"
 
 export function DemoOne() {
   return <Loader />
@@ -121,7 +122,7 @@ export const PROCESS_PHASES: PhaseItem[] = [
 ]
 
 const TAB_MARGIN_DESKTOP = 46
-const TAB_MARGIN_MOBILE = 40
+const TAB_MARGIN_MOBILE = 36
 const RAIL_OFFSET_TOP = 22
 
 interface ProcessCardItemProps {
@@ -179,7 +180,7 @@ function ProcessCardItem({
       {phase.id === "process-2" && (
         <div id="techevent-hub" className="absolute -top-24 left-0 pointer-events-none" />
       )}
-      <div className="group relative w-full h-[340px] sm:h-[440px] flex flex-col rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121212] shadow-[0_25px_60px_rgba(0,0,0,0.95)] transition-colors duration-200 hover:border-[#B8894F]/50 overflow-hidden">
+      <div className="group relative w-full h-[430px] sm:h-[440px] flex flex-col rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121212] shadow-[0_25px_60px_rgba(0,0,0,0.95)] transition-colors duration-200 hover:border-[#B8894F]/50 overflow-hidden">
         {/* Top Tab Header Bar (Always cleanly exposed at top margin) */}
         <div
           onClick={() => onSelect(index)}
@@ -206,8 +207,8 @@ function ProcessCardItem({
         </div>
 
         {/* Card Body Content */}
-        <div className="flex-1 min-h-0 flex flex-col justify-between p-3.5 sm:p-6 gap-2.5 sm:gap-4 overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-          <div className="space-y-2.5 sm:space-y-3.5">
+        <div className="flex-1 min-h-0 flex flex-col justify-between p-3 sm:p-6 gap-2 sm:gap-4 overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="space-y-2 sm:space-y-3.5 shrink-0">
             {/* YouTube-style Subscribe Bar for Voices of Vision */}
             {phase.id === "process-1" && (
               <div className="flex items-center justify-between gap-2.5 sm:gap-3 bg-white rounded-xl sm:rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-black shadow-[0_10px_25px_rgba(0,0,0,0.5)] border border-neutral-200 max-w-lg">
@@ -252,13 +253,42 @@ function ProcessCardItem({
               </div>
             )}
 
-            <p className="text-neutral-200 text-xs sm:text-base leading-relaxed font-normal w-full">
+            {/* Registration CTA Bar for Exposition Career Fair */}
+            {phase.id === "process-4" && (
+              <div className="flex items-center justify-between gap-2 sm:gap-3 bg-white rounded-xl sm:rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-black shadow-[0_10px_25px_rgba(0,0,0,0.5)] border border-neutral-200 max-w-lg">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <div className="relative size-7 sm:size-10 rounded-full border-2 border-[#B8894F] bg-neutral-900 flex items-center justify-center shrink-0">
+                    <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E8C896]" />
+                  </div>
+                  <div className="flex flex-col min-w-0 leading-tight">
+                    <span className="text-[0.65rem] sm:text-sm font-extrabold uppercase tracking-tight text-neutral-900 truncate">
+                      Exposition Career Fair
+                    </span>
+                    <span className="text-[0.58rem] sm:text-[0.65rem] font-medium text-neutral-500 truncate">
+                      11 January 2027 • Open
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href={CAREER_FAIR_REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-[#B8894F] to-[#E8C896] hover:brightness-110 active:scale-95 transition-all text-black text-[0.6rem] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 sm:px-4 py-1 sm:py-2 rounded-full shadow-md shrink-0 cursor-pointer"
+                >
+                  <span>Register Now</span>
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                </a>
+              </div>
+            )}
+
+            <p className="text-neutral-200 text-[11px] sm:text-base leading-snug sm:leading-relaxed font-normal w-full">
               {phase.description}
             </p>
           </div>
 
           {phase.isComingSoon ? (
-            <div className="flex-1 min-h-0 flex flex-col items-center justify-center py-5 sm:py-6 px-3 sm:px-6 rounded-2xl border border-[#B8894F]/30 bg-gradient-to-br from-[#181818] via-[#121212] to-[#0A0A0A] shadow-inner text-center space-y-2 sm:space-y-2.5">
+            <div className="flex-1 min-h-[120px] flex flex-col items-center justify-center py-5 sm:py-6 px-3 sm:px-6 rounded-2xl border border-[#B8894F]/30 bg-gradient-to-br from-[#181818] via-[#121212] to-[#0A0A0A] shadow-inner text-center space-y-2 sm:space-y-2.5">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#B8894F]/15 px-3.5 py-1 border border-[#B8894F]/40 text-[#E8C896] text-xs sm:text-sm font-bold uppercase tracking-widest animate-pulse">
                 <span>Coming Soon</span>
               </div>
@@ -267,8 +297,8 @@ function ProcessCardItem({
               </p>
             </div>
           ) : (
-            <div className="flex-1 min-h-0 flex flex-row sm:grid sm:grid-cols-2 gap-3.5 sm:gap-5 items-center sm:items-stretch pt-1">
-              <div className="relative overflow-hidden rounded-2xl border border-white/10 w-24 h-24 sm:w-full sm:h-full sm:min-h-[150px] bg-[#0a0a0a] flex items-center justify-center shrink-0 shadow-md">
+            <div className="flex-1 min-h-0 flex flex-col sm:grid sm:grid-cols-2 gap-2.5 sm:gap-5 items-stretch pt-1">
+              <div className="relative overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 w-full flex-1 min-h-[72px] sm:h-full sm:min-h-[150px] bg-[#0a0a0a] flex items-center justify-center shadow-md">
                 <img
                   src={phase.image}
                   alt={`${phase.title} — Exposition Initiative, University of Kelaniya`}
@@ -285,11 +315,11 @@ function ProcessCardItem({
                     phase.id === "process-1" || phase.image.includes("podcast") || phase.image.includes("logo")
                       ? "object-contain p-2 sm:p-4"
                       : phase.id === "process-4"
-                      ? "object-cover object-[center_18%]"
+                      ? "object-cover object-[center_22%]"
                       : phase.id === "process-5"
-                      ? "object-cover object-[center_88%]"
+                      ? "object-cover object-[center_80%]"
                       : phase.id === "process-6"
-                      ? "object-cover object-[center_18%]"
+                      ? "object-cover object-[center_22%]"
                       : "object-cover"
                   } transition-transform duration-500 group-hover:scale-105`}
                   loading="lazy"
@@ -298,15 +328,15 @@ function ProcessCardItem({
                 <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#0C0C0C]/80 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              <div className="flex flex-col justify-center gap-1.5 sm:gap-3 flex-1 min-w-0">
-                <span className="text-[0.7rem] sm:text-xs font-bold uppercase tracking-wider text-[#E8C896]">
+              <div className="flex flex-col justify-center gap-1 sm:gap-3 shrink-0 min-w-0">
+                <span className="text-[0.65rem] sm:text-xs font-bold uppercase tracking-wider text-[#E8C896]">
                   Key Highlights
                 </span>
-                <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm text-neutral-100 font-medium">
+                <ul className="flex flex-wrap sm:flex-col gap-x-3 gap-y-1 sm:gap-2 text-[11px] sm:text-sm text-neutral-100 font-medium">
                   {phase.deliverables.map((item) => (
-                    <li key={item} className="flex items-center gap-2">
+                    <li key={item} className="flex items-center gap-1 sm:gap-2">
                       <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#E8C896] shrink-0" />
-                      <span className="truncate sm:whitespace-normal">{item}</span>
+                      <span className="leading-tight">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -397,7 +427,7 @@ export const DemoDark = () => {
         style={{ height: "300vh" }}
       >
         {/* Pinned Viewport Container: stays pinned while scrolling through cards */}
-        <div className="sticky top-16 sm:top-20 w-full flex items-start gap-2.5 sm:gap-6 pt-2">
+        <div className="sticky top-14 sm:top-20 w-full flex items-start gap-2.5 sm:gap-6 pt-2">
           {/* Unified Left Rail: 6 dots locked to the exact top offset of each card's tab */}
           <div className="shrink-0 self-start flex flex-col items-center select-none pt-1">
             <div
@@ -461,7 +491,7 @@ export const DemoDark = () => {
           {/* Cards Stack Stage: tabs permanently stand in their assigned positions */}
           <div
             className="relative flex-1 min-w-0 w-full"
-            style={{ height: isMobile ? "540px" : "670px" }}
+            style={{ height: isMobile ? "610px" : "670px" }}
           >
             {PROCESS_PHASES.map((phase, index) => {
               const stickyTop = index * tabMargin
