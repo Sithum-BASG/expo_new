@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 
 import { SocialTooltip, SocialItem } from '@/components/ui/social-media';
 import { scrollToSection } from '@/lib/sectionNavigation';
-import { CAREER_FAIR_REGISTRATION_URL } from '@/data/links';
+import { handleCareerFairRegisterClick } from '@/data/links';
 
 // Register ScrollTrigger safely in browser environment
 if (typeof window !== 'undefined') {
@@ -36,7 +36,7 @@ export interface FooterNavLink {
   name: string;
   href: string;
   isRoute?: boolean;
-  external?: boolean;
+  isCareerFairNotice?: boolean;
 }
 
 export const DEFAULT_NAV_LINKS: FooterNavLink[] = [
@@ -49,7 +49,7 @@ export const DEFAULT_NAV_LINKS: FooterNavLink[] = [
   { name: 'PARTNERS', href: '#partners' },
   { name: 'TEAM', href: '#team' },
   { name: 'FAQ', href: '#faq' },
-  { name: 'CAREER FAIR REGISTRATION', href: CAREER_FAIR_REGISTRATION_URL, external: true },
+  { name: 'CAREER FAIR REGISTRATION', href: '#career-fair', isCareerFairNotice: true },
 ];
 
 export const FOOTER_SOCIAL_ITEMS: SocialItem[] = [
@@ -409,31 +409,35 @@ export default function FooterSection({
           transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="hidden md:flex flex-wrap lg:flex-nowrap border-y border-neutral-800/90 py-3 justify-between items-center gap-y-2 text-xs font-mono tracking-widest text-[#9A9A9A]"
         >
-          {DEFAULT_NAV_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              {...(link.external
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {
-                    onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
-                      e.preventDefault();
-                      if (link.isRoute) {
-                        window.history.pushState({}, '', link.href);
-                        window.dispatchEvent(new Event('popstate'));
-                      } else {
-                        scrollToSection(link.href, 1.2);
-                      }
-                    },
-                  })}
-              className={cn(
-                'hover:text-[#E8C896] transition-colors whitespace-nowrap px-1',
-                link.external && 'text-[#E8C896] font-bold hover:text-white'
-              )}
-            >
-              {link.name}
-            </a>
-          ))}
+          {DEFAULT_NAV_LINKS.map((link) =>
+            link.isCareerFairNotice ? (
+              <button
+                key={link.name}
+                type="button"
+                onClick={handleCareerFairRegisterClick}
+                className="text-[#E8C896] font-bold hover:text-white transition-colors whitespace-nowrap px-1 cursor-pointer uppercase tracking-widest"
+              >
+                {link.name}
+              </button>
+            ) : (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+                  e.preventDefault();
+                  if (link.isRoute) {
+                    window.history.pushState({}, '', link.href);
+                    window.dispatchEvent(new Event('popstate'));
+                  } else {
+                    scrollToSection(link.href, 1.2);
+                  }
+                }}
+                className="hover:text-[#E8C896] transition-colors whitespace-nowrap px-1"
+              >
+                {link.name}
+              </a>
+            )
+          )}
         </motion.div>
 
         {/* MOBILE VIEW: 2-Column Grid */}
@@ -474,14 +478,13 @@ export default function FooterSection({
             <a href="#team" onClick={(e) => { e.preventDefault(); scrollToSection('#team'); }} className="block hover:text-[#E8C896] transition-colors">
               TEAM
             </a>
-            <a
-              href={CAREER_FAIR_REGISTRATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-[#E8C896] font-bold hover:text-white transition-colors"
+            <button
+              type="button"
+              onClick={handleCareerFairRegisterClick}
+              className="block text-left text-[#E8C896] font-bold hover:text-white transition-colors cursor-pointer uppercase tracking-widest"
             >
               CAREER FAIR REGISTRATION
-            </a>
+            </button>
           </div>
         </motion.div>
 

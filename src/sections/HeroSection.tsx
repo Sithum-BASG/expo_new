@@ -6,7 +6,7 @@ import { ShinyButton } from '../components/ui/shiny-button';
 import { SocialTooltip, SocialItem } from '../components/ui/social-media';
 import { useIsInView } from '../hooks/useIsInView';
 import { scrollToSection } from '../lib/sectionNavigation';
-import { CAREER_FAIR_REGISTRATION_URL } from '../data/links';
+import { handleCareerFairRegisterClick } from '../data/links';
 
 export interface FeaturedHighlight {
   id: string;
@@ -299,15 +299,14 @@ export default function HeroSection() {
               <span>About Exposition</span>
             </button>
 
-            <a
-              href={CAREER_FAIR_REGISTRATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={handleCareerFairRegisterClick}
               className="shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#F5E6C8] via-[#E8C896] to-[#c9a25f] text-black px-4 sm:px-6 py-2 sm:py-3.5 text-[10px] sm:text-sm font-extrabold uppercase tracking-wider shadow-[0_8px_24px_rgba(232,200,150,0.35)] hover:shadow-[0_10px_30px_rgba(232,200,150,0.5)] hover:brightness-110 hover:scale-[1.04] active:scale-95 transition-all duration-300 cursor-pointer whitespace-nowrap"
             >
               <span>Register for Career Fair</span>
               <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" />
-            </a>
+            </button>
           </motion.div>
 
           {/* Official Social Media Follow Icons */}
