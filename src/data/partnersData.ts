@@ -26,6 +26,20 @@ export interface Partner {
  */
 export const ISSUE_22_PARTNERS: Partner[] = [
   {
+    id: 'issue22-dialog-finance',
+    name: 'Dialog Finance',
+    tier: 'Platinum Partner',
+    category: 'Official Platinum Partner',
+    image: '/resources/partners/dialog-finance.webp',
+    fallbackImage: '/resources/partners/dialog-finance.png',
+    width: 199,
+    height: 146,
+    accentColor: '#38bdf8',
+    bgMode: 'light',
+    description:
+      'Official Platinum partner collaborating with Exposition Issue 22 to drive financial innovation, digital excellence, and university-industry engagement.',
+  },
+  {
     id: 'issue22-mega-mass',
     name: 'Mega Mass Computers',
     tier: 'Gold Partner',
@@ -43,7 +57,7 @@ export const ISSUE_22_PARTNERS: Partner[] = [
     id: 'issue22-directfn',
     name: 'DirectFN',
     tier: 'Gold Partner',
-    category: 'Official FinTech Partner',
+    category: 'Official Gold Partner',
     image: '/resources/partners/directfn.webp',
     fallbackImage: '/resources/partners/directfn.png',
     width: 228,
