@@ -6,6 +6,7 @@ import { ShinyButton } from '../components/ui/shiny-button';
 import { SocialTooltip, SocialItem } from '../components/ui/social-media';
 import { useIsInView } from '../hooks/useIsInView';
 import { scrollToSection } from '../lib/sectionNavigation';
+import { CAREER_FAIR_REGISTRATION_URL } from '../data/links';
 
 export interface FeaturedHighlight {
   id: string;
@@ -251,7 +252,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 sm:mt-10 flex flex-row items-center gap-2 sm:gap-4 w-full flex-nowrap overflow-visible py-3 pl-4 -ml-4 pr-3 -my-3"
+            className="mt-4 sm:mt-10 flex flex-row flex-wrap items-center gap-2.5 sm:gap-3.5 w-full overflow-visible py-3 pl-4 -ml-4 pr-3 -my-3"
           >
             <ShinyButton
               onClick={() => handleScrollTo(activeItem.targetId)}
@@ -297,6 +298,16 @@ export default function HeroSection() {
             >
               <span>About Exposition</span>
             </button>
+
+            <a
+              href={CAREER_FAIR_REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#F5E6C8] via-[#E8C896] to-[#c9a25f] text-black px-4 sm:px-6 py-2 sm:py-3.5 text-[10px] sm:text-sm font-extrabold uppercase tracking-wider shadow-[0_8px_24px_rgba(232,200,150,0.35)] hover:shadow-[0_10px_30px_rgba(232,200,150,0.5)] hover:brightness-110 hover:scale-[1.04] active:scale-95 transition-all duration-300 cursor-pointer whitespace-nowrap"
+            >
+              <span>Register for Career Fair</span>
+              <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" />
+            </a>
           </motion.div>
 
           {/* Official Social Media Follow Icons */}
