@@ -17,6 +17,7 @@ import StatsSection from './sections/StatsSection';
 // TechEventHubSection temporarily removed per user request (kept in timeline)
 import TimelineSection from './sections/TimelineSection';
 import LazySection from './components/LazySection';
+import CareerFairModal from './components/CareerFairModal';
 import { forceMountSection, scrollToSection } from './lib/sectionNavigation';
 
 const YouTubeChannelSection = lazy(() => import('./sections/YouTubeChannelSection'));
@@ -230,6 +231,9 @@ export default function App() {
 
       {/* Mobile Floating Bottom Nav Bar */}
       <MobileNav items={mobileNavItems} />
+
+      {/* Career Fair Registration Coming Soon Notice */}
+      <CareerFairModal />
     </main>
   );
 }
