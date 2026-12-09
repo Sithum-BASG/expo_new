@@ -1,89 +1,169 @@
 import AnimatedText from '../components/AnimatedText';
 import ContactButton from '../components/ContactButton';
-import FadeIn from '../components/FadeIn';
+import ScrollReveal from '../components/ScrollReveal';
+import { useBatchReveal } from '../hooks/useBatchReveal';
+import { PerspectiveBook } from '@/components/ui/perspective-book';
 
-const DECOR_BASE =
-  'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7';
-
-const ABOUT_COPY =
-  'With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let\u2019s build something incredible together!';
-
-const DECORATIONS = [
+const PAST_MAGAZINES = [
   {
-    src: `${DECOR_BASE}/moon_icon.11395d36.png`,
-    alt: '',
-    className:
-      'absolute top-[4%] left-[1%] w-[120px] sm:left-[2%] sm:w-[160px] md:left-[4%] md:w-[210px]',
-    delay: 0.1,
-    x: -80,
+    issueNum: '18',
+    issueLabel: 'ISSUE 18',
+    year: '2021',
+    readerUrl: '/magazine-reader?issue=18',
+    title: 'EXPOSITION ISSUE 18 — 2021 EDITION',
+    pdfUrl: '/resources/Exposition past magazines/Exposition Issue 18.pdf',
+    coverImg: '/magazines/issue-18-cover.webp',
+    fallbackCoverImg: '/magazines/issue-18-cover.jpg',
   },
   {
-    src: `${DECOR_BASE}/p59_1.4659672e.png`,
-    alt: '',
-    className:
-      'absolute bottom-[8%] left-[3%] w-[100px] sm:left-[6%] sm:w-[140px] md:left-[10%] md:w-[180px]',
-    delay: 0.25,
-    x: -80,
+    issueNum: '19',
+    issueLabel: 'ISSUE 19',
+    year: '2023',
+    readerUrl: '/magazine-reader?issue=19',
+    title: 'EXPOSITION ISSUE 19 — 2023 EDITION',
+    pdfUrl: '/resources/Exposition past magazines/Exposition Issue 19.pdf',
+    coverImg: '/magazines/issue-19-cover.webp',
+    fallbackCoverImg: '/magazines/issue-19-cover.jpg',
   },
   {
-    src: `${DECOR_BASE}/lego_icon-1.703bb594.png`,
-    alt: '',
-    className:
-      'absolute top-[4%] right-[1%] w-[120px] sm:right-[2%] sm:w-[160px] md:right-[4%] md:w-[210px]',
-    delay: 0.15,
-    x: 80,
+    issueNum: '20',
+    issueLabel: 'ISSUE 20',
+    year: '2024',
+    readerUrl: '/magazine-reader?issue=20',
+    title: 'EXPOSITION ISSUE 20 — 2024 EDITION',
+    pdfUrl: '/magazines/Exposition-Issue-20.pdf',
+    coverImg: '/magazines/issue-20-cover.webp',
+    fallbackCoverImg: '/magazines/issue-20-cover.jpg',
   },
   {
-    src: `${DECOR_BASE}/Group_134-1.2e04f3ce.png`,
-    alt: '',
-    className:
-      'absolute bottom-[8%] right-[3%] w-[130px] sm:right-[6%] sm:w-[170px] md:right-[10%] md:w-[220px]',
-    delay: 0.3,
-    x: 80,
+    issueNum: '21',
+    issueLabel: 'ISSUE 21',
+    year: '2025',
+    readerUrl: '/magazine-reader?issue=21',
+    title: 'EXPOSITION ISSUE 21 — 2025 EDITION',
+    pdfUrl: '/resources/Exposition past magazines/Exposition Issue 21.pdf',
+    coverImg: '/magazines/issue-21-cover.webp',
+    fallbackCoverImg: '/magazines/issue-21-cover.jpg',
   },
 ];
 
 export default function AboutSection() {
+  const booksRef = useBatchReveal<HTMLDivElement>({
+    selector: '.about-mag-book',
+    y: 50,
+    stagger: 0.08,
+    duration: 0.8,
+  });
+
   return (
     <section
       id="about"
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0C0C0C] px-5 py-20 sm:px-8 md:px-10"
+      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-transparent px-[5%] py-14 sm:py-20 md:py-24"
     >
-      {DECORATIONS.map((decoration) => (
-        <FadeIn
-          key={decoration.src}
-          className={`${decoration.className} pointer-events-none select-none`}
-          delay={decoration.delay}
-          duration={0.9}
-          x={decoration.x}
-          y={0}
-        >
-          <img src={decoration.src} alt={decoration.alt} className="h-auto w-full" />
-        </FadeIn>
-      ))}
-
-      <div className="relative z-10 flex flex-col items-center gap-16 sm:gap-20 md:gap-24">
-        <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
-          <FadeIn
-            as="h2"
-            delay={0}
-            y={40}
-            className="hero-heading text-center font-black uppercase leading-none tracking-tight"
-            style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+      <div className="relative z-10 flex flex-col items-center gap-12 sm:gap-16 md:gap-20 max-w-5xl mx-auto w-full">
+        <div className="flex flex-col items-center gap-8 sm:gap-12 md:gap-14">
+          <ScrollReveal
+            y={50}
+            className="flex flex-col items-center"
           >
-            About me
-          </FadeIn>
+            <h2
+              className="hero-heading section-title text-center font-black uppercase leading-none tracking-tight text-white drop-shadow-[0_4px_25px_rgba(201,162,95,0.25)]"
+              style={{ fontSize: 'clamp(2.4rem, 5.5vw, 76px)' }}
+            >
+              What is Exposition?
+            </h2>
+          </ScrollReveal>
 
-          <AnimatedText
-            text={ABOUT_COPY}
-            className="max-w-[560px] text-center font-medium leading-relaxed text-[#D7E2EA]"
-            style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
-          />
+          <ScrollReveal delay={0.1} y={40} className="flex flex-col items-center gap-6 max-w-[720px]">
+            <AnimatedText
+              text="Exposition is organized by the Industrial Management Science Students' Association in the Department of Industrial Management at the University of Kelaniya. As an established engagement platform, we connect university talent with corporate leaders through the Voices of Vision podcast, the Exposition Career Fair, and the Industrial Forum. We also take pride in Exposition Magazine, the first university business publication in Sri Lanka, with Issue 22 currently in development."
+              className="text-center font-medium leading-relaxed text-[#9A9A9A]"
+              style={{ fontSize: 'clamp(1rem, 1.8vw, 1.25rem)' }}
+            />
+          </ScrollReveal>
+
+          {/* Read Our Previous Publications (3D Magazine Books) */}
+          <div className="flex flex-col items-center gap-4 py-4 my-2 w-full">
+            <ScrollReveal y={30}>
+              <span
+                className="text-lg sm:text-xl md:text-2xl lg:text-[26px] tracking-wide text-[#E8C896] italic text-center drop-shadow block"
+                style={{
+                  fontFamily: "'Jost', sans-serif",
+                  fontWeight: 600,
+                  fontStyle: 'italic',
+                }}
+              >
+                Read Our Previous Publications
+              </span>
+            </ScrollReveal>
+            <div ref={booksRef} className="flex items-center justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-12 flex-wrap pt-2">
+              {PAST_MAGAZINES.map((mag) => (
+                <a
+                  key={mag.issueNum}
+                  href={mag.readerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Open ${mag.issueLabel} (${mag.year}) in new tab`}
+                  className="about-mag-book cursor-pointer block group/book focus:outline-none transition-all duration-500 ease-out hover:-translate-y-3.5"
+                >
+                  <PerspectiveBook size="md" textured className="p-0 border-0 bg-transparent overflow-hidden">
+                    {/* 1. Underlying Magazine Cover Image (Clean full bleed) */}
+                    <img
+                      src={mag.coverImg}
+                      alt={`Exposition Magazine ${mag.issueLabel} Cover — University of Kelaniya`}
+                      width={432}
+                      height={611}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (!target.dataset.fallbackApplied) {
+                          target.dataset.fallbackApplied = '1';
+                          target.src = mag.fallbackCoverImg;
+                        }
+                      }}
+                      className="absolute inset-0 w-full h-full object-cover rounded-[inherit] transition-transform duration-500 ease-out group-hover/book:scale-[1.03]"
+                    />
+
+                    {/* 2. Frosted Blur Layer & Issue Wordings (Disappears on hover, revealing clean magazine) */}
+                    <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 rounded-[inherit] bg-black/25 backdrop-blur-[2px] border border-white/[0.08] transition-all duration-500 ease-out opacity-100 group-hover/book:opacity-0 group-hover/book:pointer-events-none">
+                      {/* Issue Badge & Title */}
+                      <div className="flex flex-col items-center gap-2 text-center transform transition-all duration-500 ease-out group-hover/book:scale-90 group-hover/book:translate-y-2">
+                        <div className="px-3.5 py-1.5 rounded-full bg-black/60 border border-[#E8C896]/50 shadow-[0_4px_16px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+                          <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#E8C896] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                            {mag.issueLabel}
+                          </span>
+                        </div>
+                        <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                          {mag.year} Edition
+                        </span>
+                      </div>
+                    </div>
+                  </PerspectiveBook>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-4 max-w-[720px] pt-6 border-t border-white/10 w-full">
+            <ScrollReveal y={30}>
+              <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#E8C896]">
+                IMSSA
+              </h3>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1} y={30}>
+              <AnimatedText
+                text="The Industrial Management Science Students' Association (IMSSA) is the student body of the Department of Industrial Management, University of Kelaniya, dedicated to fostering academic excellence, professional development, and industry engagement among undergraduates."
+                className="text-center font-medium leading-relaxed text-[#9A9A9A]"
+                style={{ fontSize: 'clamp(0.95rem, 1.6vw, 1.15rem)' }}
+              />
+            </ScrollReveal>
+          </div>
         </div>
 
-        <FadeIn delay={0.15} y={20}>
-          <ContactButton />
-        </FadeIn>
+        <ScrollReveal delay={0.15} y={40}>
+          <ContactButton label="Contact Us" href="https://www.imssa.lk/" />
+        </ScrollReveal>
       </div>
     </section>
   );
