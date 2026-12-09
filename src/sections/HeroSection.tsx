@@ -126,8 +126,29 @@ export default function HeroSection() {
     <section
       id="hero"
       ref={containerRef}
-      className="relative w-full min-h-[100dvh] bg-[#0C0C0C] text-white flex flex-col justify-end sm:justify-between px-5 sm:px-10 md:px-16 lg:px-20 xl:px-28 pt-16 sm:pt-24 lg:pt-32 pb-8 sm:pb-12 lg:pb-14 pb-[calc(2.5rem+env(safe-area-inset-bottom))] select-none overflow-hidden"
+      style={{ paddingBottom: 'max(3.5rem, calc(3rem + env(safe-area-inset-bottom)))' }}
+      className="relative w-full bg-[#0C0C0C] text-white flex flex-col justify-between px-5 sm:px-10 md:px-14 lg:px-16 xl:px-24 pt-24 sm:pt-28 lg:pt-32 select-none overflow-x-clip"
     >
+      <style>{`
+        #hero {
+          min-height: 100vh;
+          min-height: 100svh;
+        }
+        .hero-arc-row {
+          --shift: var(--shift-desktop, 0px);
+          transform: translateX(var(--shift));
+        }
+        @media (min-width: 768px) and (max-width: 1023px) {
+          .hero-arc-row {
+            --shift: var(--shift-tablet, 0px);
+          }
+        }
+        @media (min-width: 1024px) {
+          .hero-arc-row {
+            --shift: var(--shift-desktop, 0px);
+          }
+        }
+      `}</style>
       {/* ----------------- MOBILE TOP LEFT BRAND LOGO ----------------- */}
       <div className="absolute top-5 left-5 pt-[env(safe-area-inset-top)] z-40 sm:hidden flex items-center">
         <img
@@ -148,7 +169,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.98 }}
           transition={{ duration: 1.2, ease: [0.25, 1, 0.5, 1] }}
-          className="absolute inset-0 z-0 pointer-events-none"
+          className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
         >
           <img
             src={activeItem.image}
@@ -188,105 +209,89 @@ export default function HeroSection() {
       <div className="absolute inset-y-0 right-0 w-16 sm:w-40 bg-gradient-to-l from-[#0C0C0C]/80 to-transparent pointer-events-none z-10" />
 
       {/* ----------------- MAIN CONTENT CONTAINER ----------------- */}
-      <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end lg:items-center mt-auto mb-2 sm:mb-4 lg:my-auto w-full max-w-[1700px] mx-auto">
+      <div className="relative z-20 flex-1 flex flex-col lg:flex-row gap-8 lg:gap-10 xl:gap-12 justify-end lg:justify-between lg:items-center w-full max-w-[1700px] mx-auto">
 
         {/* LEFT COLUMN: Logo, Headline, Paragraph & Pill CTA Buttons */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left max-w-2xl">
+        <div className="lg:flex-1 lg:min-w-0 flex flex-col items-start text-left max-w-3xl">
 
-          {/* Logo & Headline */}
+          {/* Logo, Label & Headline (16–24px vertical rhythm) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-3 sm:space-y-4"
+            className="flex flex-col items-start gap-4 sm:gap-5"
           >
             {/* Desktop Brand Logo */}
-            <div className="hidden sm:flex items-center gap-3 mb-1">
+            <div className="hidden sm:flex items-center">
               <img
                 id="hero-desktop-logo"
                 src="/resources/Expo_Issue_22_logo.svg"
                 alt="Exposition — University of Kelaniya"
                 width={1420}
                 height={307}
-                className="h-11 md:h-14 w-auto object-contain filter drop-shadow-[0_4px_20px_rgba(232,200,150,0.3)]"
+                className="h-11 md:h-12 w-auto object-contain filter drop-shadow-[0_4px_20px_rgba(232,200,150,0.3)]"
               />
             </div>
 
+            <span className="block text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#E8C896]">
+              Exposition • University of Kelaniya
+            </span>
+
             <h1
-              className="tracking-tight leading-[1.15] sm:leading-[1.05]"
+              className="tracking-tight"
               style={{
                 fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(1.4rem, 5vw, 4.5rem)',
+                fontSize: 'clamp(2.75rem, 5.5vw, 5rem)',
+                lineHeight: 1.05,
                 fontWeight: 800,
               }}
             >
-              <span className="block text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.2em] text-[#E8C896] mb-1.5 sm:mb-2">
-                Exposition • University of Kelaniya
-              </span>
-              <span className="text-white block" style={{ fontWeight: 800 }}>
+              <span
+                className="block bg-gradient-to-b from-white via-[#F9F4EA] to-[#E6D6BC] bg-clip-text text-transparent drop-shadow-[0_2px_14px_rgba(255,255,255,0.12)]"
+                style={{ fontWeight: 800 }}
+              >
                 Shaping Ideas.
               </span>
-              <span className="hero-heading block mt-0.5 sm:mt-1" style={{ fontWeight: 800 }}>
+              <span
+                className="block mt-1 bg-gradient-to-b from-[#EDE2CE] via-[#D8BC8B] to-[#9E723C] bg-clip-text text-transparent drop-shadow-[0_2px_14px_rgba(201,162,95,0.22)]"
+                style={{ fontWeight: 800 }}
+              >
                 Connecting Industry.
               </span>
             </h1>
           </motion.div>
 
-          {/* Descriptive Body Paragraph */}
+          {/* Descriptive Body Paragraph (24–32px below headline, capped at ~60ch) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 sm:mt-6 block"
+            className="mt-6 sm:mt-8 block"
           >
             <p
-              className="text-zinc-300/90 text-[11px] sm:text-base md:text-lg font-medium leading-relaxed max-w-xl"
-              style={{ fontFamily: "var(--font-body), 'Satoshi', sans-serif" }}
+              className="text-zinc-300/90 font-medium leading-relaxed"
+              style={{
+                fontFamily: "var(--font-body), 'Satoshi', sans-serif",
+                fontSize: 'clamp(0.95rem, 1.05vw, 1.125rem)',
+                maxWidth: '60ch',
+              }}
             >
               Exposition is the premier university and industry engagement platform organized by the Department of Industrial Management, Faculty of Science, University of Kelaniya. We connect students and corporate leaders through the Voices of Vision podcast series, the Exposition Career Fair, the Industrial Forum, and our first university business magazine in Sri Lanka.
             </p>
           </motion.div>
 
-          {/* Primary Action Buttons (Fixed Width on Mobile, Full Glow Unclipped) */}
+          {/* Primary Action Buttons (32–40px below paragraph, uniform height & padding) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 sm:mt-10 flex flex-row flex-wrap items-center gap-2.5 sm:gap-3.5 w-full overflow-visible py-3 pl-4 -ml-4 pr-3 -my-3"
+            className="mt-8 sm:mt-10 flex flex-row flex-wrap lg:flex-nowrap items-center gap-3 w-full overflow-visible py-2 pl-4 -ml-4 pr-3 -my-2"
           >
             <ShinyButton
               onClick={() => handleScrollTo(activeItem.targetId)}
-              className="shrink-0 w-[165px] sm:w-auto"
+              className="shrink-0 w-auto max-w-full !h-11 !py-0 !px-5 inline-flex items-center justify-center !text-xs"
             >
-              {/* Mobile View: Smooth sliding text so full title is revealed without altering button dimensions */}
-              <div className="sm:hidden flex items-center justify-between w-full min-w-0 gap-1.5 overflow-hidden">
-                <div
-                  className="flex-1 min-w-0 overflow-hidden relative"
-                  style={{
-                    maskImage: 'linear-gradient(to right, transparent 0%, black 6px, black calc(100% - 6px), transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 6px, black calc(100% - 6px), transparent 100%)',
-                  }}
-                >
-                  <div
-                    key={activeItem.id}
-                    className="hero-btn-marquee flex w-max whitespace-nowrap items-center select-none"
-                    style={{ animationPlayState: isInView ? 'running' : 'paused' }}
-                  >
-                    <div className="flex items-center gap-3 pr-3 shrink-0">
-                      <span>Explore {activeItem.title}</span>
-                      <span className="opacity-40 text-[9px]">•</span>
-                    </div>
-                    <div className="flex items-center gap-3 pr-3 shrink-0">
-                      <span>Explore {activeItem.title}</span>
-                      <span className="opacity-40 text-[9px]">•</span>
-                    </div>
-                  </div>
-                </div>
-                <ArrowUpRight className="size-3.5 shrink-0 text-[#c9a25f]" />
-              </div>
-
-              {/* Desktop View: Full Static Text */}
-              <div className="hidden sm:flex items-center gap-2 whitespace-nowrap">
+              <div className="flex items-center gap-2 whitespace-nowrap">
                 <span>Explore {activeItem.title}</span>
                 <ArrowUpRight className="size-4 shrink-0" />
               </div>
@@ -294,7 +299,7 @@ export default function HeroSection() {
 
             <button
               onClick={() => handleScrollTo('about')}
-              className="shrink-0 inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full border border-white/20 hover:border-[#E8C896]/60 bg-white/10 hover:bg-white/20 backdrop-blur-md px-3.5 sm:px-7 py-2 sm:py-3.5 text-[10px] sm:text-sm font-semibold uppercase tracking-wider text-white hover:text-[#F3E7C4] shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(184,137,79,0.25)] transition-all duration-300 hover:scale-[1.04] active:scale-95 group cursor-pointer text-center whitespace-nowrap"
+              className="shrink-0 inline-flex items-center justify-center gap-2 h-11 rounded-full border border-white/20 hover:border-[#E8C896]/60 bg-white/10 hover:bg-white/20 backdrop-blur-md px-5 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#F3E7C4] shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_32px_rgba(184,137,79,0.25)] transition-all duration-300 hover:scale-[1.04] active:scale-95 group cursor-pointer text-center whitespace-nowrap"
             >
               <span>About Exposition</span>
             </button>
@@ -302,19 +307,70 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={handleCareerFairRegisterClick}
-              className="shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#F5E6C8] via-[#E8C896] to-[#c9a25f] text-black px-4 sm:px-6 py-2 sm:py-3.5 text-[10px] sm:text-sm font-extrabold uppercase tracking-wider shadow-[0_8px_24px_rgba(232,200,150,0.35)] hover:shadow-[0_10px_30px_rgba(232,200,150,0.5)] hover:brightness-110 hover:scale-[1.04] active:scale-95 transition-all duration-300 cursor-pointer whitespace-nowrap"
+              className="shrink-0 inline-flex items-center justify-center gap-2 h-11 rounded-full bg-gradient-to-r from-[#F5E6C8] via-[#E8C896] to-[#c9a25f] text-black px-5 text-xs font-extrabold uppercase tracking-wider shadow-[0_8px_24px_rgba(232,200,150,0.35)] hover:shadow-[0_10px_30px_rgba(232,200,150,0.5)] hover:brightness-110 hover:scale-[1.04] active:scale-95 transition-all duration-300 cursor-pointer whitespace-nowrap"
             >
               <span>Register for Career Fair</span>
-              <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" />
+              <ArrowUpRight className="size-4 shrink-0" />
             </button>
           </motion.div>
+
+          {/* Mobile & Tablet Horizontal Scrollable Highlights Strip (< 1024px) */}
+          <div className="flex lg:hidden w-full overflow-x-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden items-center gap-3 mt-6 pb-1">
+            {FEATURED_HIGHLIGHTS.map((item, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={`flex items-center gap-2.5 shrink-0 rounded-full border px-2.5 py-1.5 transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'border-[#E8C896] bg-[#1a150e]/90 shadow-[0_0_16px_rgba(232,200,150,0.35)]'
+                      : 'border-white/15 bg-black/50 opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  <div className="size-8 rounded-full overflow-hidden shrink-0 border border-white/20">
+                    <img
+                      src={item.thumbImage}
+                      alt={item.title}
+                      width={160}
+                      height={160}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (!target.dataset.fallbackApplied) {
+                          target.dataset.fallbackApplied = '1';
+                          target.src = item.fallbackImage || item.image;
+                        }
+                      }}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="text-left pr-1.5">
+                    <p
+                      className={`text-[11px] font-bold italic leading-tight whitespace-nowrap ${
+                        isActive ? 'text-white' : 'text-zinc-300'
+                      }`}
+                      style={{ fontFamily: "'Playfair Display', 'Georgia', serif" }}
+                    >
+                      {item.title}
+                    </p>
+                    <p className="text-[9px] text-zinc-400 leading-tight whitespace-nowrap">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
           {/* Official Social Media Follow Icons */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-3.5 sm:mt-5 flex items-center gap-3 sm:gap-3.5"
+            className="mt-6 sm:mt-8 flex items-center gap-3 sm:gap-3.5"
           >
             <span className="text-[10px] sm:text-[11px] font-mono tracking-widest uppercase text-[#9A9A9A]">
               Follow us on :
@@ -332,88 +388,107 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* DESKTOP RIGHT COLUMN: Vertical Curved Arc Stack of Circular Feature Cards */}
+        {/* DESKTOP RIGHT COLUMN: Fixed C-Shaped Arc (Centered on Middle Item) + Vertically Centered Pagination Dots */}
         <div
-          className="hidden lg:flex lg:col-span-5 flex-col items-end justify-center space-y-3 sm:space-y-4 md:space-y-5 relative pr-2 sm:pr-6"
+          data-hero-timeline
+          className="hidden lg:flex items-center justify-end gap-12 xl:gap-14 self-center shrink-0"
           onMouseEnter={() => setIsAutoPlaying(false)}
           onMouseLeave={() => setIsAutoPlaying(true)}
         >
-          {FEATURED_HIGHLIGHTS.map((item, idx) => {
-            const isActive = idx === activeIndex;
-            // Curved arc offset: center item (2) is furthest left (0px), top & bottom curve out to right (95px)
-            const arcOffsets = [95, 40, 0, 40, 95];
-            const arcOffset = arcOffsets[idx % arcOffsets.length];
+          <div className="flex flex-col items-end justify-center gap-[28px] pr-[64px] lg:pr-[128px]">
+            {FEATURED_HIGHLIGHTS.map((item, idx) => {
+              const isActive = idx === activeIndex;
+              const desktopShifts = [128, 60, 0, 60, 128];
+              const tabletShifts = [64, 30, 0, 30, 64];
+              const rowStyle = {
+                '--shift-desktop': `${desktopShifts[idx]}px`,
+                '--shift-tablet': `${tabletShifts[idx]}px`,
+              } as React.CSSProperties;
 
-            return (
-              <motion.div
-                key={item.id}
-                onClick={() => setActiveIndex(idx)}
-                initial={{ opacity: 0, x: arcOffset + 40 }}
-                animate={{ opacity: 1, x: arcOffset }}
-                transition={{ duration: 0.6, delay: 0.08 * idx }}
-                className={`flex items-center gap-3 sm:gap-4.5 cursor-pointer group transition-opacity transition-scale duration-300 ${isActive ? 'scale-110 opacity-100' : 'opacity-70 hover:opacity-100 hover:scale-105'
-                  }`}
-              >
-                {/* Title & Subtitle next to circle */}
-                <div className="text-right space-y-0.5">
-                  <h4
-                    className={`text-xs sm:text-sm font-bold italic tracking-wide transition-colors ${isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
-                      }`}
-                    style={{ fontFamily: "'Playfair Display', 'Georgia', serif" }}
-                  >
-                    {item.title}
-                  </h4>
-                  <p className="text-[10px] sm:text-[11px] text-zinc-400 font-light tracking-wide">
-                    {item.subtitle}
-                  </p>
-                </div>
-
-                {/* Circular Image Card */}
+              return (
                 <div
-                  className={`relative rounded-full overflow-hidden transition-all duration-500 shrink-0 shadow-2xl ${isActive
-                      ? 'size-14 sm:size-16 md:size-20 lg:size-[78px] border-2 border-[#E8C896] ring-4 ring-[#B8894F]/30 shadow-[0_0_25px_rgba(232,200,150,0.5)]'
-                      : 'size-11 sm:size-13 md:size-15 lg:size-[62px] border border-white/25 group-hover:border-white/60'
-                    }`}
+                  key={item.id}
+                  onClick={() => setActiveIndex(idx)}
+                  style={rowStyle}
+                  className={`hero-arc-row flex items-center justify-end gap-4 cursor-pointer group transition-opacity duration-300 ${
+                    isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'
+                  }`}
                 >
-                  <img
-                    src={item.thumbImage}
-                    alt={item.title}
-                    width={160}
-                    height={160}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (!target.dataset.fallbackApplied) {
-                        target.dataset.fallbackApplied = '1';
-                        target.src = item.fallbackImage || item.image;
-                      }
-                    }}
-                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700"
-                  />
-                  {!isActive && (
-                    <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors" />
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
+                  {/* Title & Subtitle next to circle (16px gap, right-aligned) */}
+                  <div className="text-right space-y-0.5 min-w-0">
+                    <h4
+                      className={`text-sm font-bold italic tracking-wide whitespace-nowrap transition-colors ${
+                        isActive ? 'text-white' : 'text-zinc-300 group-hover:text-white'
+                      }`}
+                      style={{ fontFamily: "'Playfair Display', 'Georgia', serif" }}
+                    >
+                      {item.title}
+                    </h4>
+                    <p
+                      className={`text-[11px] font-light tracking-wide whitespace-nowrap transition-colors ${
+                        isActive ? 'text-zinc-200' : 'text-zinc-400'
+                      }`}
+                    >
+                      {item.subtitle}
+                    </p>
+                  </div>
 
-      {/* ----------------- DESKTOP FAR RIGHT VERTICAL PAGINATION DOTS ----------------- */}
-      <div className="hidden lg:flex absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-2.5">
-        {FEATURED_HIGHLIGHTS.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setActiveIndex(i)}
-            className={`rounded-full transition-all duration-300 ${i === activeIndex
-              ? 'w-2.5 h-6 bg-[#E8C896] shadow-[0_0_12px_rgba(232,200,150,0.8)]'
-              : 'w-2.5 h-2.5 bg-white/30 hover:bg-white/60'
-              }`}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
+                  {/* Fixed-Size Circular Image Card (uniform 76px; active state via box-shadow only, no size shift) */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    className={`relative w-[76px] h-[76px] rounded-full overflow-hidden shrink-0 transition-shadow duration-300 ${
+                      isActive
+                        ? 'shadow-[0_0_0_2px_#E8C896,0_0_0_7px_rgba(184,137,79,0.28),0_0_28px_rgba(232,200,150,0.6)]'
+                        : 'shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_16px_30px_rgba(0,0,0,0.55)] group-hover:shadow-[0_0_0_1px_rgba(255,255,255,0.65),0_16px_30px_rgba(0,0,0,0.55)]'
+                    }`}
+                  >
+                    <img
+                      src={item.thumbImage}
+                      alt={item.title}
+                      width={160}
+                      height={160}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (!target.dataset.fallbackApplied) {
+                          target.dataset.fallbackApplied = '1';
+                          target.src = item.fallbackImage || item.image;
+                        }
+                      }}
+                      className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700"
+                    />
+                    {!isActive && (
+                      <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors" />
+                    )}
+                  </motion.div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Far Right Vertical Pagination Dots (vertically centered against list with >= 48px clear gap) */}
+          <div
+            aria-label="Hero slide pagination"
+            className="flex flex-col items-center justify-center gap-2.5 shrink-0 z-30"
+          >
+            {FEATURED_HIGHLIGHTS.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setActiveIndex(i)}
+                className={`rounded-full transition-all duration-300 cursor-pointer ${
+                  i === activeIndex
+                    ? 'w-2.5 h-6 bg-[#E8C896] shadow-[0_0_12px_rgba(232,200,150,0.8)]'
+                    : 'w-2.5 h-2.5 bg-white/30 hover:bg-white/60'
+                }`}
+                aria-label={`Go to slide ${i + 1}`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
